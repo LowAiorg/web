@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="LowAI - a community for local, free and frugal AI. Athenea: our first prototype, a 100% local LLM agent born from the philosophies of low cost, low consumption, tiny house and simple living.">
-  <meta name="keywords" content="local AI, Athenea, LowAI, LLM agent, low cost, simple living, nety, open source, no tokens">
-  <meta property="og:title" content="LowAI · Athenea">
-  <meta property="og:description" content="Enough is a feature. A 100% local LLM agent. Frugal AI, free and for everyone.">
+  <meta name="description" content="LowAI - a community for local, free and frugal AI. Atenia: our first prototype, a 100% local LLM agent born from the philosophies of low cost, low consumption, tiny house and simple living.">
+  <meta name="keywords" content="local AI, Atenia, LowAI, LLM agent, low cost, simple living, nety, open source, no tokens">
+  <meta property="og:title" content="LowAI · Atenia">
+  <meta property="og:description" content="AI saves us effort. We save AI effort. A 100% local LLM agent. Frugal AI, free and for everyone.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lowai.org">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <title>LowAI · Athenea — local, free and frugal AI</title>
+  <title>LowAI · Atenia — local, free and frugal AI</title>
   <style>
 @import "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap";
 
@@ -178,6 +178,7 @@ code {
 @media (prefers-reduced-motion: reduce) {
   .reason-bubble { animation: reasonFadeOnly 10s linear forwards; }
   @keyframes reasonFadeOnly { 0% { opacity: 0; } 6% { opacity: 1; } 90% { opacity: 1; } 100% { opacity: 0; } }
+  .back-to-top { animation: none; }
 }
 
 /* ---------- Welcome article (toggled from Welcome) ---------- */
@@ -207,6 +208,10 @@ code {
   font-size: 3.6rem; background: linear-gradient(135deg, var(--g1, var(--accent)), var(--g2, var(--green)));
 }
 .photo.is-active { opacity: 1; }
+.photo-tiny { --g1:#6c5ce7; --g2:#00bcd4; }
+.photo-own { --g1:#00bcd4; --g2:#00e676; }
+.photo-consumption { --g1:#00e676; --g2:#4a3fbf; }
+.photo-repair { --g1:#ffb74d; --g2:#6c5ce7; }
 .photo span { font-size: 1rem; font-weight: 600; color: #fff; letter-spacing: .02em; }
 .photo-dots { display: flex; gap: .5rem; justify-content: center; margin-top: .9rem; }
 .photo-dots button {
@@ -237,6 +242,11 @@ code {
 .bar { height: 9px; background: var(--bg); border: 1px solid var(--border); border-radius: 100px; overflow: hidden; }
 .bar-fill { height: 100%; border-radius: 100px; background: linear-gradient(90deg, var(--accent), var(--green)); animation: grow 1.1s ease; }
 .bar-fill.warn { background: linear-gradient(90deg, var(--amber), #ff6b6b); }
+.bar-fill.w-2 { width:2%; }
+.bar-fill.w-6 { width:6%; }
+.bar-fill.w-10 { width:10%; }
+.bar-fill.w-95 { width:95%; }
+.bar-fill.w-100 { width:100%; }
 @keyframes grow { from { width: 0; } }
 
 .stat-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-top: 1rem; }
@@ -267,9 +277,17 @@ code {
 .wa-details[open] summary::after { content: '–'; }
 .wa-details p { color: var(--text-muted); margin-top: 1rem; line-height: 1.75; max-width: 75ch; }
 
-/* ---------- Support panel (compact, under the "I support it" button) ---------- */
-.support-panel { display: none; width: 100%; max-width: 560px; margin: 0 auto; text-align: left; }
-.support-panel.open { display: block; animation: fadeIn .35s ease; }
+/* ---------- Support panel (modal) ---------- */
+.support-panel {
+  display: none; position: fixed; inset: 0; z-index: 200;
+  background: rgba(0,0,0,.55); align-items: center; justify-content: center; padding: 1rem;
+}
+.support-panel.open { display: flex; animation: fadeIn .35s ease; }
+.support-panel-inner {
+  width: min(560px, 100%); background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.5rem; box-shadow: 0 20px 60px rgba(0,0,0,.45);
+}
+.support-panel .sp-head { margin-bottom: 1rem; }
 .sp-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: .9rem; }
 .sp-title { font-size: .78rem; text-transform: uppercase; letter-spacing: .12em; font-weight: 600; color: var(--accent); }
 .sp-close {
@@ -311,11 +329,10 @@ code {
   cursor: pointer; transition: all .2s;
 }
 .share:hover { border-color: var(--accent); color: var(--accent); }
-.sup-community { margin-top: 2.5rem; display: inline-block; }
 
-/* ---------- Athenea (merged intro + tools) ---------- */
-.athenea { padding: 5rem 0; background: radial-gradient(60% 50% at 50% 0%, #6c5ce714, transparent 70%); }
-.athenea-head { text-align: center; margin-bottom: 2.5rem; }
+/* ---------- Atenia (merged intro + tools) ---------- */
+.atenia { padding: 5rem 0; background: radial-gradient(60% 50% at 50% 0%, #6c5ce714, transparent 70%); }
+.atenia-head { text-align: center; margin-bottom: 2.5rem; }
 .hero-owl { font-size: 3.4rem; line-height: 1; margin-bottom: .75rem; }
 .hero-title {
   font-size: clamp(2.4rem, 6vw, 4rem); letter-spacing: -.02em; margin-bottom: .75rem;
@@ -358,7 +375,7 @@ code {
 @keyframes ripple { to { transform: translate(-50%, -50%) scale(1); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .ripple { display: none; } }
 
-/* Single collapsible (e.g. "How Athenea works") */
+/* Single collapsible (e.g. "How Atenia works") */
 .collapse {
   overflow: hidden; max-height: 0; opacity: 0;
   transition: max-height .4s ease, opacity .4s ease, margin .4s ease;
@@ -373,7 +390,7 @@ code {
 }
 .toggle-btn:hover { border-color: var(--accent); color: var(--accent); }
 
-/* "How Athenea works" auto-advancing slides */
+/* "How Atenia works" auto-advancing slides */
 .slides { max-width: 900px; margin: 1.75rem auto 0; text-align: center; }
 .slides-eyebrow {
   text-transform: uppercase; letter-spacing: .12em; font-size: .8rem;
@@ -415,8 +432,8 @@ code {
 .slides-nav { display: flex; align-items: center; justify-content: center; gap: 1.1rem; margin-top: 1.25rem; }
 .slides-nav .slides-dots { margin-top: 0; }
 .slide-arrow {
-  width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border);
-  background: transparent; color: var(--text-muted); font-size: 1.05rem; line-height: 1;
+  width: 68px; height: 68px; border-radius: 50%; border: 1px solid var(--border);
+  background: transparent; color: var(--text-muted); font-size: 2rem; line-height: 1;
   cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all .2s;
 }
 .slide-arrow:hover { border-color: var(--accent); color: var(--accent); transform: scale(1.08); }
@@ -429,6 +446,7 @@ code {
   font-size: .8rem; font-weight: 600; color: var(--accent); margin-bottom: .5rem;
 }
 .h2 { text-align: center; margin-bottom: .75rem; }
+.align-left { text-align: left; }
 .desc { text-align: center; color: var(--text-muted); max-width: 680px; margin: 0 auto 3rem; font-size: 1.1rem; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
 .grid.two { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
@@ -440,7 +458,7 @@ code {
   border-radius: var(--radius); padding: 1.75rem;
   transition: border-color .2s, transform .2s; display: flex; flex-direction: column;
 }
-.section.alt .card, .athenea .card { background: var(--surface-2); }
+.section.alt .card, .atenia .card { background: var(--surface-2); }
 .card:hover { border-color: var(--accent); transform: translateY(-4px); }
 .card-icon {
   width: 46px; height: 46px; display: inline-flex; align-items: center; justify-content: center;
@@ -484,7 +502,7 @@ code {
 .expand-btn:hover { border-color: var(--accent); color: var(--accent); }
 
 /* ---------- Banners ---------- */
-.banners { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; }
+.banners { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
 .banner {
   display: flex; align-items: center; gap: 1rem;
   background: var(--surface-2); border: 1px solid var(--border);
@@ -540,9 +558,11 @@ code {
 }
 .more-rows.open { max-height: 640px; opacity: 1; margin: 0 auto 2.5rem; }
 .crow { display: flex; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--border); text-align: left; }
+.crow-contact { justify-content: space-between; align-items: center; }
+.crow-contact span { text-align: right; font-weight: 700; color: var(--text); }
 .crow b { color: var(--text); min-width: 9rem; flex-shrink: 0; }
 .crow span { color: var(--text-muted); font-size: .92rem; line-height: 1.55; }
-@media (max-width: 560px) { .crow { flex-direction: column; gap: .25rem; } .crow b { min-width: 0; } }
+@media (max-width: 560px) { .crow { flex-direction: column; gap: .25rem; } .crow b { min-width: 0; } .crow-contact { align-items: flex-start; } .crow-contact span { text-align: left; } }
 .values { text-align: center; margin: 0 auto 2.5rem; max-width: 760px; }
 .values .tag {
   display: inline-block; margin: .25rem; padding: .3rem .8rem;
@@ -550,9 +570,6 @@ code {
   background: var(--surface); color: var(--text-muted); font-size: .85rem;
 }
 .join-title { text-align: center; font-size: 1.2rem; margin: 1rem 0 1.5rem; }
-.join-note { text-align: center; color: var(--text-muted); max-width: 680px; margin: 1.75rem auto 0; font-size: .95rem; line-height: 1.7; }
-.join-note a { color: var(--accent); font-weight: 600; }
-.join-note a:hover { text-decoration: underline; }
 .banner .b-emoji { font-size: 1.9rem; line-height: 1; width: 38px; text-align: center; flex-shrink: 0; }
 .cta {
   margin-top: 2.5rem; text-align: center; background: var(--surface-2);
@@ -581,6 +598,159 @@ code {
 .copy { border-top: 1px solid var(--border); padding-top: 1.5rem; text-align: center; }
 .copy p { color: var(--text-muted); font-size: .85rem; }
 .copy .small { font-size: .8rem; margin-top: .25rem; }
+
+/* ---------- Context management systems / phrases ---------- */
+.section-eyebrow-xl { font-size: clamp(2.3rem, 4.8vw, 3.2rem); letter-spacing: .02em; font-weight: 800; line-height: 1.25; padding-bottom: .12em; text-transform: none; background: linear-gradient(135deg, var(--text) 0%, var(--accent) 50%, var(--green) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; opacity: 1; }
+.phrase-list { display: flex; flex-direction: column; gap: .6rem; margin: .75rem 0 1rem; }
+.phrase-item { display: flex; gap: .65rem; align-items: flex-start; padding: .65rem .75rem; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); }
+.phrase-item input[type="checkbox"] { margin-top: .3rem; accent-color: var(--accent); flex: 0 0 auto; }
+.phrase-item textarea { width: 100%; min-height: 3.2rem; resize: vertical; border: none; background: transparent; color: var(--text); font: inherit; line-height: 1.45; }
+.phrase-item textarea:focus { outline: none; }
+.phrase-actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: .75rem; }
+.btn-mini { border: 1px solid var(--border); background: transparent; color: var(--text); padding: .45rem .8rem; border-radius: 999px; font: inherit; font-size: .85rem; cursor: pointer; text-decoration: none; }
+.btn-mini:hover { border-color: var(--accent); color: var(--accent); }
+.btn-mini.hidden { display: none; }
+.copy-row { display: flex; gap: .5rem; align-items: center; }
+.info-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: transparent; color: var(--text-muted); cursor: pointer; font: inherit; }
+.copy-info { font-size: .85rem; color: var(--text-muted); margin-top: .6rem; }
+.copy-status { font-size: .85rem; color: var(--green); min-height: 1.2em; margin-top: .4rem; }
+
+/* ---------- Entrance actions ---------- */
+.entrance-actions { display:flex; gap:1rem; justify-content:center; align-items:center; margin-top:2.2rem; flex-wrap:wrap; }
+.entrance-btn {
+  display:inline-flex; align-items:center; gap:.55rem; padding:.85rem 1.35rem;
+  border-radius:999px; border:1px solid var(--border); background:var(--surface);
+  color:var(--text); font:inherit; font-weight:600; font-size:.95rem; cursor:pointer;
+  transition:transform .2s, border-color .2s, box-shadow .2s, background .2s;
+  box-shadow:0 4px 18px rgba(0,0,0,.12);
+}
+.entrance-btn:hover { transform:translateY(-2px); border-color:var(--accent); box-shadow:0 10px 28px rgba(108,92,231,.18); }
+.entrance-btn:active { transform:scale(.97); }
+.entrance-btn .entrance-btn-icon {
+  width:1.6rem; height:1.6rem; display:inline-flex; align-items:center; justify-content:center;
+  border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--cyan)); color:#fff; font-size:.85rem; line-height:1;
+}
+.see-tools-btn.entrance-btn .entrance-btn-icon { background:linear-gradient(135deg,var(--green),var(--cyan)); color:#0a0a0f; }
+
+.support-spacer { height: 2.75rem; margin-bottom: .5rem; }
+.why-footer { gap: 1.25rem; flex-wrap: wrap; }
+.lowai-words { display:flex; align-items:flex-end; justify-content:center; gap:3.5rem; }
+.support-inline { padding:.7rem 1.1rem; font-size:.92rem; box-shadow:none; }
+.entrance-btn-ghost { background:transparent; box-shadow:none; }
+.entrance-btn-ghost .see-tools-nudge { display:inline-block; animation: nudgeDown 1.6s ease-in-out infinite; }
+@keyframes nudgeDown { 0%,100%{ transform:translateY(0); opacity:.7;} 50%{ transform:translateY(5px); opacity:1;} }
+
+.why-close-bigger { font-size: clamp(3.15rem, 7.2vw, 3.9rem) !important; line-height:1.1; }
+.atenia-intro { display:grid; grid-template-columns: minmax(180px, 280px) 1fr; gap:2rem; align-items:center; margin: 1.5rem 0 2rem; }
+.atenia-intro-logo { text-align:center; }
+.atenia-intro-logo .hero-owl { font-size:4.5rem; margin-bottom:.5rem; }
+.atenia-intro-logo .hero-title { margin-bottom:0; }
+.atenia-intro-copy .hero-sub { margin:0; max-width: 52ch; font-size:1.1rem; }
+@media (max-width: 720px) { .atenia-intro { grid-template-columns: 1fr; text-align:center; } .atenia-intro-copy .hero-sub { margin:0 auto; } }
+.section-title-hero { font-size: clamp(2.2rem, 8vw, 4.6rem) !important; font-weight:800; letter-spacing:-.02em; line-height:1.05; text-align:center; margin-bottom:1.5rem; background: linear-gradient(135deg, var(--text) 0%, var(--accent) 50%, var(--green) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; opacity:1; text-transform:none; }
+.contact-btn { margin-top: 2rem; }
+.back-top-wrap { display: flex; justify-content: center; margin-top: 2.5rem; }
+.back-to-top {
+  display: inline-flex; align-items: center; gap: .65rem;
+  padding: .8rem 1.6rem; border-radius: 999px; border: 1px solid var(--accent);
+  background: linear-gradient(135deg, rgba(108,92,231,.10), rgba(108,92,231,.02));
+  color: var(--accent); font: inherit; font-weight: 700; cursor: pointer;
+  box-shadow: 0 6px 18px rgba(108,92,231,.12);
+  transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+  animation: backTopFloat 2.6s ease-in-out infinite;
+}
+.back-to-top:hover {
+  animation: none; transform: translateY(-4px); box-shadow: 0 14px 30px rgba(108,92,231,.28);
+  background: linear-gradient(135deg, rgba(108,92,231,.20), rgba(108,92,231,.06));
+}
+.back-to-top .bt-arrow { font-size: 1.25rem; line-height: 1; transition: transform .25s ease; }
+.back-to-top:hover .bt-arrow { transform: translateY(-4px); }
+@keyframes backTopFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+.copy-output { margin-top:.75rem; }
+.copy-output-label { font-size:.85rem; color:var(--text-muted); margin-bottom:.45rem; }
+.copy-output-text { width:100%; min-height:10rem; resize:vertical; padding:.75rem; border-radius:10px; border:1px solid var(--border); background:var(--bg); color:var(--text); font:inherit; line-height:1.45; }
+.copy-output-text:focus { outline:none; border-color:var(--accent); }
+
+/* ---------- CMS skills ---------- */
+.cms-item { border:1px solid var(--border); border-radius:12px; background:var(--bg); margin-bottom:.75rem; overflow:hidden; }
+.cms-item-head { width:100%; display:flex; align-items:center; justify-content:space-between; gap:.75rem; padding:.8rem .9rem; background:transparent; border:none; color:var(--text); font:inherit; cursor:pointer; text-align:left; }
+.cms-item-head:hover { background:rgba(108,92,231,.06); }
+.cms-item-title { display:inline-flex; align-items:center; gap:.55rem; font-weight:700; }
+.questy-mark { width:1.4rem; height:1.4rem; flex:0 0 auto; display:block; }
+.cms-item-body { max-height:0; opacity:0; overflow:hidden; padding:0 .9rem; transition:max-height .3s ease, opacity .3s ease, padding .3s ease; }
+.cms-item.open .cms-item-body { max-height:520px; opacity:1; padding:0 .9rem .9rem; }
+.cms-item-body p { color:var(--text-muted); font-size:.92rem; line-height:1.55; margin:0; }
+.cms-item-body .cms-more { margin-top:.55rem; color:var(--text); }
+.cms-intro { color:var(--text-muted); font-size:.92rem; line-height:1.55; margin:.2rem 0 .55rem; }
+.questy-home-wrap { display:flex; justify-content:center; margin-top:.7rem; }
+.cms-home { display:inline-flex; margin-top:.7rem; border-color:#b06bff; color:#b06bff; }
+.cms-home:hover { border-color:#b06bff; color:#b06bff; background:rgba(176,107,255,.1); }
+.cms-legend { text-align:center; margin-top:1.5rem; margin-bottom:1.75rem; }
+.cms-legend-text { color:var(--text-muted); font-size:1rem; margin-bottom:.75rem; }
+.cms-modal-inner { max-width:720px; }
+.cms-modal-body p { color:var(--text-muted); margin:0 0 .9rem; line-height:1.65; }
+.cms-modal-body p strong { color:var(--text); }
+.cms-modal-link { display:inline-flex; margin-top:.5rem; text-decoration:none; }
+
+/* ---------- Agents.md phrase filter chips ---------- */
+
+.phrase-group { margin-bottom:.4rem; }
+.phrase-group[hidden] { display:none; }
+.cms-item { cursor:pointer; }
+.cms-item-head { cursor:inherit; }
+
+
+.phrase-item.group-pickleai { border-left:4px solid #b06bff; background:rgba(176,107,255,.06); }
+.phrase-item.group-pickleai input[type="checkbox"] { accent-color:#b06bff; }
+.phrase-item.group-flove { border-left:4px solid #3fb950; background:rgba(63,185,80,.06); }
+.phrase-item.group-flove input[type="checkbox"] { accent-color:#3fb950; }
+
+.phrase-chips { display:flex; align-items:center; gap:.5rem; flex-wrap:wrap; margin:.6rem 0; }
+.phrase-chip, .phrase-sub { border:1px solid var(--border); border-radius:999px; padding:.35rem .85rem; font:inherit; font-size:.85rem; font-weight:700; cursor:pointer; color:var(--text); background:var(--bg); transition:transform .15s, box-shadow .15s, opacity .15s; }
+.phrase-chip:hover, .phrase-sub:hover { transform:translateY(-1px); }
+.chip-flove { border-color:#3fb950; color:#3fb950; }
+.chip-flove.active { background:#3fb950; color:#06210d; box-shadow:0 4px 14px rgba(63,185,80,.3); }
+.phrase-hint { color:var(--text-muted); font-size:.9rem; margin:.4rem 0; }
+
+.cms-chapter { margin-top:1rem; padding-top:1rem; border-top:1px solid var(--border); }
+.cms-chapter-title { font-size:.95rem; color:var(--text); margin:0 0 .35rem; }
+.decision-profile { margin:-.25rem 0 .75rem; padding:.65rem .75rem; border:1px solid rgba(63,185,80,.35); border-radius:10px; background:rgba(63,185,80,.05); }
+.decision-profile-label { display:flex; gap:.55rem; align-items:center; font-weight:700; color:#3fb950; cursor:pointer; }
+.decision-profile-label input { accent-color:#3fb950; }
+.decision-profile-explain { margin:.45rem 0 0 1.45rem; font-size:.85rem; color:var(--text-muted); line-height:1.5; }
+
+
+.why-pickleai-article { margin-top:.65rem; padding:.85rem .95rem; border:1px solid rgba(176,107,255,.35); border-radius:12px; background:rgba(176,107,255,.05); }
+.why-pickleai-article p { color:var(--text-muted); margin:0 0 .75rem; line-height:1.65; font-size:.92rem; }
+.why-pickleai-article p:last-child { margin-bottom:0; }
+.why-pickleai-article strong { color:var(--text); }
+.why-pickleai-article code { background:rgba(176,107,255,.12); padding:.1rem .3rem; border-radius:4px; font-size:.88em; }
+
+.why-readmore-btn { margin-top:.5rem; border-color:#b06bff; color:#b06bff; }
+.why-readmore-btn:hover { background:rgba(176,107,255,.1); }
+.why-full-modal { max-width:980px; width:min(96vw,980px); max-height:88vh; overflow:hidden; display:flex; flex-direction:column; }
+.why-full-body { overflow:auto; padding-right:.25rem; }
+.why-full-actions { display:flex; gap:.5rem; align-items:center; }
+.why-full-back { font-size:.85rem; padding:.35rem .7rem; border:1px solid var(--border); border-radius:999px; background:transparent; color:var(--text); cursor:pointer; }
+.why-full-article h3 { margin:.2rem 0 .75rem; font-size:1.6rem; }
+.why-full-article h4 { margin:1.2rem 0 .5rem; font-size:1rem; color:var(--text); }
+.why-full-article p { color:var(--text-muted); line-height:1.7; margin:0 0 .75rem; }
+.why-full-kicker { font-size:.78rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#b06bff; margin-bottom:.25rem !important; }
+.why-table { width:100%; border-collapse:collapse; margin:.5rem 0 1rem; font-size:.88rem; }
+.why-table th, .why-table td { border:1px solid var(--border); padding:.55rem .6rem; vertical-align:top; text-align:left; }
+.why-table th { background:rgba(176,107,255,.08); color:var(--text); }
+.why-table td { color:var(--text-muted); }
+
+.why-prompt { padding:.75rem .9rem; border-left:4px solid #b06bff; background:rgba(176,107,255,.06); border-radius:8px; color:var(--text) !important; }
+
+.profile-chips { display:flex; flex-wrap:wrap; gap:.5rem; margin:.6rem 0 .4rem; }
+.profile-chip { border-color:#6c5ce7; color:#6c5ce7; }
+.profile-chip.active { background:#6c5ce7; color:#fff; box-shadow:0 4px 14px rgba(108,92,231,.3); }
+.profile-chip.chip-flove { border-color:#3fb950; color:#3fb950; }
+.profile-chip.chip-flove.active { background:#3fb950; color:#06210d; box-shadow:0 4px 14px rgba(63,185,80,.3); }
+.profile-desc { font-size:.88rem; color:var(--text-muted); margin:0 0 .6rem; line-height:1.5; min-height:1.4em; white-space:pre-line; }
+.vs-readmore-wrap { display:flex; justify-content:center; margin-top:1rem; }
   </style>
 </head>
 <body data-view="welcome">
@@ -590,10 +760,10 @@ code {
       <a href="/" class="lo-logo">LowAI</a>
       <nav class="lo-nav">
         <a href="#why">Intro</a>
-        <a href="#athenea">Tools</a>
+        <a href="#atenia">Tools</a>
         <a href="#community">Community</a>
         <a href="https://github.com/LowAiorg" target="_blank" rel="noopener">GitHub</a>
-        <button class="theme-toggle" aria-label="Toggle light/dark theme">◐</button>
+        <button class="theme-toggle" type="button" aria-label="Toggle light/dark theme">◐</button>
       </nav>
     </div>
   </header>
@@ -605,52 +775,58 @@ code {
       <div class="inner why-grid">
 
         <div class="why-center">
-          <h1 class="slogan">Enough is a feature</h1>
+          <h1 class="slogan">AI saves us effort</h1>
           <div class="why-prose">
-            <p class="why-lead">Intelligence doesn't need to be excessive to be good.</p>
-            <p class="muted">Keep what is essential, own what you have.</p>
-            <p class="why-close">Understand what you use, use only what you need.</p>
+            <p class="why-close why-close-bigger">We save AI effort</p>
           </div>
         </div>
 
         <div class="why-bottom">
-          <button class="btn btn-primary support-btn" id="supportBtn" type="button">I support it ✊</button>
+          <div class="support-spacer" aria-hidden="true"></div>
 
           <div class="support-panel" id="support">
-            <div class="sp-head">
-              <span class="sp-title">Sign the claim with your:</span>
-              <button class="sp-close" type="button" aria-label="Close">✕</button>
+            <div class="support-panel-inner">
+              <div class="sp-head">
+                <span class="sp-title">Sign the claim</span>
+                <button class="sp-close" type="button" aria-label="Close">✕</button>
+              </div>
+              <div class="auth-grid">
+                <button class="auth" type="button" data-action="github" data-m="GitHub"><span class="a-emoji">🐙</span> GitHub</button>
+                <button class="auth" type="button" data-action="nostr" data-m="Nostr"><span class="a-emoji">🔑</span> Nostr key</button>
+                <button class="auth" type="button" data-action="soon" data-m="Email"><span class="a-emoji">✉️</span> Email magic link</button>
+                <button class="auth" type="button" data-action="soon" data-m="the Fediverse"><span class="a-emoji">🐘</span> Mastodon / Fediverse</button>
+                <button class="auth" type="button" data-action="soon" data-m="a Web3 wallet"><span class="a-emoji">👛</span> Web3 wallet</button>
+                <button class="auth" type="button" data-action="soon" data-m="just your name"><span class="a-emoji">✍️</span> Just a name</button>
+              </div>
+              <p class="auth-confirm" id="authConfirm"></p>
+              <a class="sp-all" href="Supports.html">See all supporters &amp; manage yours →</a>
             </div>
-            <div class="auth-grid">
-              <button class="auth" type="button" data-action="github" data-m="GitHub"><span class="a-emoji">🐙</span> GitHub</button>
-              <button class="auth" type="button" data-action="nostr" data-m="Nostr"><span class="a-emoji">🔑</span> Nostr key</button>
-              <button class="auth" type="button" data-action="soon" data-m="Email"><span class="a-emoji">✉️</span> Email magic link</button>
-              <button class="auth" type="button" data-action="soon" data-m="the Fediverse"><span class="a-emoji">🐘</span> Mastodon / Fediverse</button>
-              <button class="auth" type="button" data-action="soon" data-m="a Web3 wallet"><span class="a-emoji">👛</span> Web3 wallet</button>
-              <button class="auth" type="button" data-action="soon" data-m="just your name"><span class="a-emoji">✍️</span> Just a name</button>
-            </div>
-            <p class="auth-confirm" id="authConfirm"></p>
-            <a class="sp-all" href="Supports.html">See all supporters &amp; manage yours →</a>
           </div>
 
-          <div class="audience" role="tablist" aria-label="Choose your view">
-            <button class="aud-btn" data-view="readmore" type="button">Read more</button>
-            <button class="aud-btn" data-view="tools" type="button">Tools</button>
-            <button class="aud-btn" data-view="community" type="button">Community</button>
-          </div>
-
-          <div class="why-footer" aria-hidden="true">
-            <div class="word-col">
-              <span class="rise" id="riseLeft"></span>
-              <span class="fixed cycle-left">Low</span>
-            </div>
-            <div class="word-col">
-              <span class="rise" id="riseRight"></span>
-              <span class="fixed cycle-right">AI</span>
+          <div class="why-footer">
+            <button class="btn btn-primary support-btn support-inline" id="supportBtn" type="button">Support</button>
+            <div class="lowai-words" aria-hidden="true">
+              <div class="word-col">
+                <span class="rise" id="riseLeft"></span>
+                <span class="fixed cycle-left">Low</span>
+              </div>
+              <div class="word-col">
+                <span class="rise" id="riseRight"></span>
+                <span class="fixed cycle-right">AI</span>
+              </div>
             </div>
           </div>
           <div class="reasons-zone">
-            <button class="reasons-btn" id="moreReasons" type="button">More reasons ✦</button>
+            <button class="reasons-btn" id="moreReasons" type="button">Reasons ✦</button>
+          </div>
+          <div class="entrance-actions">
+            <button class="aud-btn readmore-inline entrance-btn" data-view="readmore" type="button">
+              <span>Read more</span>
+            </button>
+            <button class="see-tools-btn entrance-btn entrance-btn-ghost" id="scrollNext" type="button" aria-label="See tools">
+              <span>See tools</span>
+              <span class="see-tools-nudge" aria-hidden="true">↓</span>
+            </button>
           </div>
         </div>
 
@@ -664,8 +840,8 @@ code {
 
         <div class="wa-top">
           <div class="wa-top-left">
-            <p class="eyebrow" style="text-align:left;">The case for LowAI</p>
-            <h2 class="h2" style="text-align:left;">Less AI, more for everyone.</h2>
+            <p class="eyebrow align-left">The case for LowAI</p>
+            <h2 class="h2 align-left">Less AI, more for everyone.</h2>
             <div class="wa-lead">
               <p>
                 Artificial intelligence is fast becoming the core infrastructure of how we work, learn and
@@ -691,10 +867,10 @@ code {
           <div class="wa-top-right">
             <div class="photo-slider" id="photo-slider">
               <div class="photo-stage">
-                <div class="photo is-active" style="--g1:#6c5ce7;--g2:#00bcd4;">🏡<span>Tiny-house living</span></div>
-                <div class="photo" style="--g1:#00bcd4;--g2:#00e676;">💻<span>Runs on what you own</span></div>
-                <div class="photo" style="--g1:#00e676;--g2:#4a3fbf;">🌿<span>Low consumption</span></div>
-                <div class="photo" style="--g1:#ffb74d;--g2:#6c5ce7;">🛠️<span>Repairable &amp; yours</span></div>
+                <div class="photo is-active photo-tiny">🏡<span>Tiny-house living</span></div>
+                <div class="photo photo-own">💻<span>Runs on what you own</span></div>
+                <div class="photo photo-consumption">🌿<span>Low consumption</span></div>
+                <div class="photo photo-repair">🛠️<span>Repairable &amp; yours</span></div>
               </div>
               <div class="photo-dots" id="photo-dots"></div>
             </div>
@@ -718,23 +894,23 @@ code {
         <div class="cmp-set">
           <div class="cmp">
             <div class="cmp-label">Data that leaves your device</div>
-            <div class="cmp-bar"><span>Cloud</span><div class="bar"><div class="bar-fill warn" style="width:100%"></div></div><b>100%</b></div>
-            <div class="cmp-bar"><span>Local</span><div class="bar"><div class="bar-fill" style="width:2%"></div></div><b>0%</b></div>
+            <div class="cmp-bar"><span>Cloud</span><div class="bar"><div class="bar-fill warn w-100"></div></div><b>100%</b></div>
+            <div class="cmp-bar"><span>Local</span><div class="bar"><div class="bar-fill w-2"></div></div><b>0%</b></div>
           </div>
           <div class="cmp">
             <div class="cmp-label">Works fully offline</div>
-            <div class="cmp-bar"><span>Cloud</span><div class="bar"><div class="bar-fill warn" style="width:2%"></div></div><b>0%</b></div>
-            <div class="cmp-bar"><span>Local</span><div class="bar"><div class="bar-fill" style="width:100%"></div></div><b>100%</b></div>
+            <div class="cmp-bar"><span>Cloud</span><div class="bar"><div class="bar-fill warn w-2"></div></div><b>0%</b></div>
+            <div class="cmp-bar"><span>Local</span><div class="bar"><div class="bar-fill w-100"></div></div><b>100%</b></div>
           </div>
           <div class="cmp">
             <div class="cmp-label">You can audit the model &amp; code</div>
-            <div class="cmp-bar"><span>Cloud</span><div class="bar"><div class="bar-fill warn" style="width:10%"></div></div><b>~10%</b></div>
-            <div class="cmp-bar"><span>Local</span><div class="bar"><div class="bar-fill" style="width:100%"></div></div><b>100%</b></div>
+            <div class="cmp-bar"><span>Cloud</span><div class="bar"><div class="bar-fill warn w-10"></div></div><b>~10%</b></div>
+            <div class="cmp-bar"><span>Local</span><div class="bar"><div class="bar-fill w-100"></div></div><b>100%</b></div>
           </div>
           <div class="cmp">
             <div class="cmp-label">Recurring cost to keep using it</div>
-            <div class="cmp-bar"><span>Cloud</span><div class="bar"><div class="bar-fill warn" style="width:95%"></div></div><b>High</b></div>
-            <div class="cmp-bar"><span>Local</span><div class="bar"><div class="bar-fill" style="width:6%"></div></div><b>~0</b></div>
+            <div class="cmp-bar"><span>Cloud</span><div class="bar"><div class="bar-fill warn w-95"></div></div><b>High</b></div>
+            <div class="cmp-bar"><span>Local</span><div class="bar"><div class="bar-fill w-6"></div></div><b>~0</b></div>
           </div>
         </div>
 
@@ -793,21 +969,24 @@ code {
       </div>
     </section>
 
-    <!-- ============ 2 · ATHENEA (merged intro + tools) ============ -->
-    <section class="athenea audience-gated" id="athenea">
+    <!-- ============ 2 · ATENIA (tools) ============ -->
+    <section class="atenia audience-gated" id="atenia">
       <div class="inner">
-        <div class="athenea-head">
-          <div class="hero-owl">🦉</div>
-          <h2 class="hero-title">Athenea</h2>
-          <p class="hero-sub">
-            Our first prototype: an LLM agent that runs <strong>100% on your machine</strong> — chat,
-            knowledge and RAG, fully offline. No tokens, no external APIs, no cloud.
-          </p>
-          <div class="slides" id="athenea-slides">
-            <p class="slides-eyebrow">How Athenea works</p>
+        <p class="eyebrow section-title-hero">Tools</p>
+        <div class="atenia-intro">
+          <div class="atenia-intro-logo" aria-hidden="true">
+            <div class="hero-owl">🦉</div>
+            <h2 class="hero-title">Atenia</h2>
+          </div>
+          <div class="atenia-intro-copy">
+            <p class="hero-sub">A low machine low agent low models low learning thing</p>
+          </div>
+        </div>
+        <div class="atenia-slides-wrap">
+          <div class="slides" id="atenia-slides">
             <div class="slides-grid">
               <div class="slides-diagram">
-                <svg viewBox="0 0 380 330" role="img" aria-label="Athenea architecture, built up part by part">
+                <svg viewBox="0 0 380 330" role="img" aria-label="Atenia architecture, built up part by part">
                   <defs>
                     <marker id="ah" markerWidth="8" markerHeight="8" refX="5.5" refY="3" orient="auto">
                       <path d="M0,0 L6,3 L0,6 Z" fill="#888899"/>
@@ -863,7 +1042,7 @@ code {
                 </div>
                 <div class="slides-nav">
                   <button class="slide-arrow" type="button" data-dir="-1" aria-label="Previous">‹</button>
-                  <div class="slides-dots" id="athenea-dots"></div>
+                  <div class="slides-dots" id="atenia-dots"></div>
                   <button class="slide-arrow" type="button" data-dir="1" aria-label="Next">›</button>
                 </div>
               </div>
@@ -943,49 +1122,207 @@ code {
       </div>
     </section>
 
-    <!-- ============ 3 · IMPLEMENTATIONS ============ -->
-    <section class="section alt audience-gated" id="implementations">
+
+    <!-- ============ 6 · MORE CONTEXT EASES RESEARCH ============ -->
+    <section class="section audience-gated" id="more-low">
       <div class="inner">
-        <p class="eyebrow">Built on Athenea</p>
-        <h2 class="h2">Implementations</h2>
-        <p class="desc">Projects that extend the Athenea core toward new capabilities.</p>
-
-        <div class="grid">
-          <article class="card">
-            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h8M16 8h4"/><circle cx="14" cy="8" r="2"/><path d="M4 16h4M12 16h8"/><circle cx="10" cy="16" r="2"/></svg></div>
-            <h3>Personalized fine-tuner</h3>
-            <p class="card-tagline">on the nety network</p>
-            <span class="estado proto">Prototype</span>
-            <p class="card-basic">
-              A personalized assistant that <strong>fine-tunes your own Athenea model</strong> on your
-              data, spreading the compute across the nodes of the <strong>nety</strong> P2P network.
-              Your AI, trained by and for you.
-            </p>
-
-            <div class="more more-1">
-              <h4>How it fits</h4>
-              <ul>
-                <li>Starts from a local base model in Athenea's catalog.</li>
-                <li>Tuning is distributed across nety's <strong>compute nodes</strong>.</li>
-                <li>The result comes back as a GGUF model that runs offline on your machine.</li>
-                <li>Your raw data never goes to a central server.</li>
-              </ul>
+        <p class="eyebrow section-eyebrow-xl">Context management systems</p>
+        <div class="cms-legend">
+          <p class="cms-legend-text">Easy and useful complementary root instructions for agents, scalable contexts, clearer pending questions making for plans, ...</p>
+          <button class="btn-mini cms-readmore" type="button" id="cmsReadMore">Read More</button>
+        </div>
+        <div class="grid two">
+          <article class="card" id="agents-addons">
+            <h3>Agents.md addons</h3>
+            <p class="card-tagline">Pick phrases to add to your agent context</p>
+            <div class="profile-chips" id="profileChips">
+              <button class="phrase-chip profile-chip" type="button" data-profile="plan">Plan &amp; Review</button>
+              <button class="phrase-chip profile-chip" type="button" data-profile="code">Code &amp; Fix</button>
+              <button class="phrase-chip profile-chip" type="button" data-profile="docs">Docs &amp; Data</button>
+              <button class="phrase-chip profile-chip" type="button" data-profile="safe">Safe Refactor</button>
+              <button class="phrase-chip profile-chip" type="button" data-profile="explore">Explore Fast</button>
+              <button class="phrase-chip profile-chip chip-flove" type="button" data-profile="flove">Flove</button>
             </div>
-
-            <div class="more more-2">
-              <h4>Why it matters</h4>
-              <ul>
-                <li>Real personalization without proprietary GPU farms.</li>
-                <li>Uses the P2P <strong>resource market</strong> — low cost by design.</li>
-                <li>Proves the Athenea ⇄ nety bridge: local AI + decentralized network.</li>
-              </ul>
+            <div class="decision-profile" id="decisionProfileWrap" hidden>
+              <label class="decision-profile-label">
+                <input type="checkbox" id="decisionProfile">
+                <span>Decisions profile</span>
+              </label>
+              <p class="decision-profile-explain" id="decisionProfileExplain" hidden>When included, asks your agent to survey how you handle uncertainty so its recommendations match your style.</p>
             </div>
+            <p class="profile-desc" id="profileDesc"></p>
+            <div class="phrase-list" id="phraseList"></div>
+            <div class="phrase-actions">
+              <button class="btn-mini" type="button" id="phrasesMore">See more</button>
+              <button class="btn-mini hidden" type="button" id="phrasesReset">Reset</button>
+              <a class="btn-mini hidden" id="phrasesManager" href="https://flove.org/development/standards/data/ai/skills/questy-manager/SKILL.md#questy-manager" target="_blank" rel="noopener">See more</a>
+            </div>
+            <div class="copy-row">
+              <button class="btn btn-primary" type="button" id="copyPromptBtn">Copy prompt</button>
+            </div>
+            <div class="copy-output" id="copyOutput" hidden>
+              <p class="copy-output-label">I copied this text below. I can edit it before copying again:</p>
+              <textarea class="copy-output-text" id="copyOutputText" rows="10" spellcheck="false"></textarea>
+            </div>
+            <p class="copy-status" id="copyStatus" aria-live="polite"></p>
+            <div class="vs-readmore-wrap"><button type="button" class="btn-mini why-readmore-btn" id="whyPickleAI">Read more</button></div>
+          </article>
+          <article class="card" id="cms-skills">
+            <h3>Skills</h3>
+            <p class="card-tagline">Planning and context helpers</p>
 
-            <button class="expand-btn" type="button" data-level="0">Show more ↓</button>
+            <div class="cms-item" data-cms="questy">
+              <button class="cms-item-head" type="button" aria-expanded="false">
+                <span class="cms-item-title">
+                  <svg class="questy-mark" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+                    <defs><linearGradient id="qg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4d4d"/><stop offset=".2" stop-color="#ff9a3a"/><stop offset=".4" stop-color="#ffc41f"/><stop offset=".6" stop-color="#3fb950"/><stop offset=".8" stop-color="#3aa0ff"/><stop offset="1" stop-color="#b06bff"/></linearGradient></defs>
+                    <polygon points="60,8 102,30 102,74 60,96 18,74 18,30" fill="none" stroke="url(#qg1)" stroke-width="5"/>
+                    <text x="60" y="66" text-anchor="middle" font-family="Georgia,serif" font-size="44" font-weight="700" fill="url(#qg1)">?</text>
+                  </svg>
+                  <span>Questy</span>
+                </span>
+              </button>
+              <p class="cms-intro">Rich survey maker ideal for polishing new and final stages of plans.</p>
+              <div class="cms-item-body">
+                <p class="cms-more">Questy reads your project docs, detects gaps and conflicts, and turns them into structured Q&amp;A batches. It helps you move from vague intent to actionable, reviewable decisions before implementation.</p>
+                <div class="cms-chapter">
+                  <h4 class="cms-chapter-title">Questy-manager</h4>
+                  <p class="cms-intro">Context addons ideal for regular use of Questy and for big or very connected projects.</p>
+                  <p class="cms-more">Questy-manager lets you pick context-management addon levels so Questy can scale with project complexity: more structure, better continuity, and less repeated setup across sessions.</p>
+                </div>
+                <div class="questy-home-wrap"><a class="btn-mini cms-home" href="https://flove.org/development/standards/data/ai/skills/questy/index.html" target="_blank" rel="noopener">Questy Home</a></div>
+              </div>
+            </div>
           </article>
         </div>
       </div>
     </section>
+
+
+
+    <div class="support-panel" id="whyPickleFull" aria-hidden="true" inert>
+      <div class="support-panel-inner cms-modal-inner why-full-modal">
+        <div class="sp-head">
+          <span class="sp-title">Big Pickle vs. the human’s Flove case</span>
+          <div class="why-full-actions">
+            <button class="sp-close why-full-back" type="button" id="whyPickleFullBack" aria-label="Back">← Back</button>
+            <button class="sp-close" type="button" id="whyPickleFullClose" aria-label="Close">✕</button>
+          </div>
+        </div>
+        <div class="cms-modal-body why-full-body">
+          <div class="why-full-article">
+  <p class="why-full-kicker">A practical comparison</p>
+  <h3>Two prompts, three ways: Big Pickle vs. the human’s Flove case</h3>
+  <p><em>Written by Big Pickle (OpenCode). The “Flove” label on this page refers to <strong>a human’s competing phrase set</strong> — not the Flove project or its rules. Numbers below are rough, practical estimates for illustration, not billing-grade measurements.</em></p>
+
+  <p>Imagine you add instructions to an agent. Each line can make behavior better — but it also costs tokens, attention, and sometimes speed. The real question isn’t “which set is smarter-sounding?” It’s: <strong>on which prompt does each set actually change the outcome?</strong></p>
+
+  <h4>The three context ways</h4>
+  <table class="why-table">
+    <thead><tr><th>Context</th><th>What it is</th><th>Added instruction cost</th><th>15-turn exposure (rough)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Plain defaults</strong></td><td>No AGENTS.md add-on. Just the agent’s normal behavior.</td><td><strong>0 tokens</strong></td><td><strong>0</strong> — winner on token consumption</td></tr>
+      <tr><td><strong>PickleAI</strong></td><td>12 operating habits by Big Pickle: safety, validation, risk, handoff.</td><td><strong>~210 tokens</strong></td><td>~3.2k token-equivalent exposure</td></tr>
+      <tr><td><strong>Human Flove case</strong></td><td>12 phrases by a human: scope, data hygiene, format, decision posture.</td><td><strong>~245 tokens</strong></td><td>~3.7k token-equivalent exposure</td></tr>
+    </tbody>
+  </table>
+
+  <h4>Prompt 1 — where the human Flove case wins by far</h4>
+  <p class="why-prompt"><strong>Prompt:</strong> “Review, update and suggest me pending ideas for this project.”</p>
+  <p>This is a planning/review prompt. It needs structure, ownership, careful suggestions, and no invented facts. The human Flove case was built for exactly this kind of workflow.</p>
+
+  <table class="why-table">
+    <thead><tr><th>Context</th><th>How the process goes</th><th>Typical result</th><th>Time</th><th>Total tokens (rough)</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Plain defaults</strong></td>
+        <td>Reads a few files, gives a generic list, mixes known and guessed items.</td>
+        <td>“Here are some ideas: improve docs, add tests, refactor code, maybe add dark mode…” Useful-sounding, but vague, unprioritized, and risky if it invents project status.</td>
+        <td>~1–2 min</td>
+        <td>~1.2k</td>
+      </tr>
+      <tr>
+        <td><strong>PickleAI</strong></td>
+        <td>Careful and honest. Surfaces assumptions, avoids claiming checks it didn’t do, summarizes clearly.</td>
+        <td>Better than defaults: flags uncertainty, separates known vs unknown, gives safer suggestions. But output can be loose — no strong batch format, no owner-routing, no explicit con-per-suggestion discipline.</td>
+        <td>~2–3 min</td>
+        <td>~2.0k</td>
+      </tr>
+      <tr>
+        <td><strong>Human Flove case</strong></td>
+        <td>Routes to owners, uses numbered batches, gives cons, avoids invented data, keeps decision language clean.</td>
+        <td><strong>Clear winner.</strong> “01 Current state (from owners). 02 Pending ideas: 1) … (con: …), 2) … (con: …), 3) … (con: …). Missing data marked N/A. Next polishings at similar conflict level.” Actionable, reviewable, and hard to misread.</td>
+        <td>~2–4 min</td>
+        <td>~2.4k</td>
+      </tr>
+    </tbody>
+  </table>
+  <p><strong>Verdict:</strong> Human Flove case wins by far on usefulness and structure. PickleAI still beats defaults on honesty/caution. Plain defaults win only the token-cost stage — but you pay for that with vague, lower-trust output.</p>
+
+  <h4>Prompt 2 — where PickleAI wins by far</h4>
+  <p class="why-prompt"><strong>Prompt:</strong> “Take the top pending idea, implement it, validate it, and summarize what changed.”</p>
+  <p>Now the task turns from planning to execution. The danger is no longer vague suggestions — it’s broken behavior, fake validation, risky edits, and messy handoff. PickleAI was built for this.</p>
+
+  <table class="why-table">
+    <thead><tr><th>Context</th><th>How the process goes</th><th>Typical result</th><th>Time</th><th>Total tokens (rough)</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Plain defaults</strong></td>
+        <td>Jumps into code, makes a plausible patch, may say “tests pass” or skip edge cases.</td>
+        <td>Looks fast. But may touch unrelated files, miss a regression, or confidently report validation it didn’t actually run. Cheap in tokens, expensive in trust.</td>
+        <td>~2–4 min</td>
+        <td>~1.8k</td>
+      </tr>
+      <tr>
+        <td><strong>Human Flove case</strong></td>
+        <td>Good scope discipline: edits only what was asked, avoids duplicates, may structure response neatly.</td>
+        <td>Better than defaults on scope and cleanliness. But it’s less explicit about regression risks, reversible changes, real validation, and “don’t claim checks passed unless run”.</td>
+        <td>~3–5 min</td>
+        <td>~2.8k</td>
+      </tr>
+      <tr>
+        <td><strong>PickleAI</strong></td>
+        <td>Makes a small change, checks existing tools, runs narrow validation, calls out risks, summarizes honestly.</td>
+        <td><strong>Clear winner.</strong> “Changed X in files A/B. Why: implements top idea with minimal scope. Validated: ran <code>node --check</code> / specific test. Not run: full suite. Risks: edge case Y; rollback by reverting commit Z.” You can review it with confidence.</td>
+        <td>~3–6 min</td>
+        <td>~3.1k</td>
+      </tr>
+    </tbody>
+  </table>
+  <p><strong>Verdict:</strong> PickleAI wins by far on safe execution and trustworthy handoff. Human Flove case still beats defaults on scope discipline. Plain defaults win the token-cost stage again — but the cheapest answer is costly when it breaks something silently.</p>
+
+  <h4>The scorecard</h4>
+  <table class="why-table">
+    <thead><tr><th>Stage</th><th>Plain defaults</th><th>PickleAI</th><th>Human Flove case</th></tr></thead>
+    <tbody>
+      <tr><td>Token consumption</td><td><strong>Winner</strong> (0 added)</td><td>~210 tokens</td><td>~245 tokens</td></tr>
+      <tr><td>Prompt 1: review/suggest ideas</td><td>Weak / vague</td><td>Good</td><td><strong>Winner by far</strong></td></tr>
+      <tr><td>Prompt 2: implement/validate/summarize</td><td>Risky / overconfident</td><td><strong>Winner by far</strong></td><td>Good</td></tr>
+      <tr><td>Overall trust when things go wrong</td><td>Lowest</td><td>High</td><td>Medium-high</td></tr>
+    </tbody>
+  </table>
+
+  <h4>The practical takeaway</h4>
+  <p>Don’t pick a winner by identity. Pick by failure mode. If your pain is <strong>messy planning, vague suggestions, or inconsistent format</strong>, the human Flove case earns its tokens. If your pain is <strong>risky edits, fake confidence, or poor handoff</strong>, PickleAI earns its tokens. If your task is tiny and low-risk, plain defaults may be enough — and saving tokens/context is a real win.</p>
+  <p>The best AGENTS.md is small, observable, and pruned: enough instruction to prevent real failures, not so much that the agent spends its attention obeying the manual instead of doing the work.</p>
+</div>
+        </div>
+      </div>
+    </div>
+    <div class="support-panel" id="cmsModal" aria-hidden="true" inert>
+      <div class="support-panel-inner cms-modal-inner">
+        <div class="sp-head">
+          <span class="sp-title">Context management systems</span>
+          <button class="sp-close" type="button" id="cmsModalClose" aria-label="Close">✕</button>
+        </div>
+        <div class="cms-modal-body">
+          <p><strong>The problem.</strong> As projects grow, context gets scattered across chats, docs, prompts, and half-remembered decisions. Agents lose track, people repeat themselves, and plans drift from reality.</p>
+          <p><strong>The solution.</strong> Easy and useful complementary root instructions for agents, scalable contexts, clearer pending questions making for plans, ...</p>
+          <p><strong>How our Context management systems help.</strong> Questy turns missing or conflicting context into structured Q&amp;A batches. Questy-manager adds scalable context levels for ongoing or complex projects. The Agents.md making tool helps you pick and export clear instructions your agent can follow directly.</p>
+          <a class="btn btn-primary cms-modal-link" href="file:///home/kdeneon/Documents/flove/development/standards/data/ai/skills/questy/intro.html" target="_blank" rel="noopener">Read more</a>
+        </div>
+      </div>
+    </div>
 
     <!-- ============ 4 · RELATED PROJECTS ============ -->
     <section class="section audience-gated" id="related">
@@ -1039,7 +1376,7 @@ code {
             <p class="card-tagline">research</p>
             <span class="estado research">Research</span>
             <p class="card-basic">
-              Representing Athenea's knowledge as a <strong>hypergraph</strong>: instead of edges
+              Representing Atenia's knowledge as a <strong>hypergraph</strong>: instead of edges
               joining two nodes, <strong>hyperedges</strong> that connect many at once.
             </p>
 
@@ -1091,7 +1428,7 @@ code {
               <ul>
                 <li>Privacy as a default: what doesn't exist can't be exposed.</li>
                 <li>Low consumption: ephemeral state is cheap state.</li>
-                <li>Pairs with Athenea's local engine and nety's transient nodes.</li>
+                <li>Pairs with Atenia's local engine and nety's transient nodes.</li>
               </ul>
             </div>
 
@@ -1103,73 +1440,12 @@ code {
     </section>
 
     <!-- ============ 5 · RESOURCES / BANNERS ============ -->
-    <section class="section alt audience-gated" id="resources">
-      <div class="inner">
-        <h2 class="h2">Featured companions</h2>
 
-        <div class="banners">
-
-          <a class="banner hf" href="https://huggingface.co/LowAiorg" target="_blank" rel="noopener">
-            <svg viewBox="0 0 32 32" aria-hidden="true">
-              <circle cx="16" cy="16" r="12" fill="#ffb74d"/>
-              <circle cx="12" cy="14" r="1.6" fill="#0a0a0f"/>
-              <circle cx="20" cy="14" r="1.6" fill="#0a0a0f"/>
-              <path d="M11 20 q5 4 10 0" stroke="#0a0a0f" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-            </svg>
-            <span class="b-text">
-              <span class="b-name">Hugging Face</span>
-              <span class="b-sub">Athenea GGUF models</span>
-            </span>
-          </a>
-
-          <a class="banner oc" href="https://opencode.ai" target="_blank" rel="noopener">
-            <svg viewBox="0 0 32 32" aria-hidden="true">
-              <path d="M12 10 L6 16 L12 22" stroke="#00e676" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M20 10 L26 16 L20 22" stroke="#00e676" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-              <line x1="18" y1="8" x2="14" y2="24" stroke="#00e676" stroke-width="2.2" stroke-linecap="round"/>
-            </svg>
-            <span class="b-text">
-              <span class="b-name">opencode</span>
-              <span class="b-sub">Open-source coding agent</span>
-            </span>
-          </a>
-
-          <a class="banner dk" href="https://hub.docker.com/u/lowai" target="_blank" rel="noopener">
-            <svg viewBox="0 0 32 32" aria-hidden="true">
-              <g fill="#2496ed">
-                <rect x="6" y="16" width="3.4" height="3.4"/>
-                <rect x="10" y="16" width="3.4" height="3.4"/>
-                <rect x="14" y="16" width="3.4" height="3.4"/>
-                <rect x="10" y="12" width="3.4" height="3.4"/>
-                <rect x="14" y="12" width="3.4" height="3.4"/>
-                <rect x="18" y="16" width="3.4" height="3.4"/>
-              </g>
-              <path d="M22 16 q5 -1 6 2 q-2 6 -10 6 q-9 0 -12 -6 h22" fill="#2496ed" opacity=".55"/>
-            </svg>
-            <span class="b-text">
-              <span class="b-name">Docker</span>
-              <span class="b-sub">Ready-to-run images</span>
-            </span>
-          </a>
-
-          <a class="banner gh" href="https://github.com/LowAiorg" target="_blank" rel="noopener">
-            <svg viewBox="0 0 32 32" aria-hidden="true">
-              <path fill="#e4e4e7" d="M16 4a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 16 4z"/>
-            </svg>
-            <span class="b-text">
-              <span class="b-name">GitHub</span>
-              <span class="b-sub">LowAiorg · floveorg</span>
-            </span>
-          </a>
-
-        </div>
-      </div>
-    </section>
 
     <!-- ============ 6 · COMMUNITY ============ -->
     <section class="section community audience-gated" id="community">
       <div class="inner">
-        <p class="eyebrow">Community</p>
+        <p class="eyebrow section-title-hero">Community</p>
         <div class="grid three">
           <article class="card ccard">
             <div class="ccard-head">
@@ -1184,7 +1460,7 @@ code {
               <button class="ci-btn" type="button">Become a founder ▾</button>
               <div class="ci-more"><p>Ship a small, frugal tool under the LowAI philosophy and propose it to the community.</p></div>
             </div>
-            <span class="ccard-hint">Click to expand ▾</span>
+            <span class="ccard-hint">See more ▾</span>
           </article>
 
           <article class="card ccard">
@@ -1200,7 +1476,7 @@ code {
               <button class="ci-btn" type="button">Why it matters ▾</button>
               <div class="ci-more"><p>Frugal, open tools rarely fit a rental business model — community support is what keeps them alive.</p></div>
             </div>
-            <span class="ccard-hint">Click to expand ▾</span>
+            <span class="ccard-hint">See more ▾</span>
           </article>
 
           <article class="card ccard">
@@ -1216,28 +1492,10 @@ code {
               <button class="ci-btn" type="button">Join as a Low ▾</button>
               <div class="ci-more"><p>Clone a project, run it on your own machine, and open your first pull request.</p></div>
             </div>
-            <span class="ccard-hint">Click to expand ▾</span>
+            <span class="ccard-hint">See more ▾</span>
           </article>
         </div>
 
-        <button class="more-rows-btn" type="button">More about how we work ▾</button>
-        <div class="more-rows">
-          <div class="crow"><b>Governance</b><span>Decisions happen in the open — in public issues and discussions, not behind closed doors.</span></div>
-          <div class="crow"><b>Standards</b><span>Shared frontend and frugal-model guidelines so tools feel consistent and stay easy to maintain.</span></div>
-          <div class="crow"><b>Onboarding</b><span>Step-by-step guides so a newcomer can clone, run and contribute in a single afternoon.</span></div>
-          <div class="crow"><b>Recognition</b><span>Every contribution is credited, however small — code, docs, models, translations or support.</span></div>
-        </div>
-
-        <div class="values">
-          <span class="tag">Open by default</span>
-          <span class="tag">Frugal over flashy</span>
-          <span class="tag">Local over cloud</span>
-          <span class="tag">Repairable</span>
-          <span class="tag">Documented</span>
-          <span class="tag">Welcoming</span>
-        </div>
-
-        <h3 class="join-title">Ways to get involved</h3>
         <div class="banners">
           <a class="banner gh" href="https://github.com/LowAiorg" target="_blank" rel="noopener">
             <span class="b-emoji">🐙</span>
@@ -1251,27 +1509,18 @@ code {
             <span class="b-emoji">💬</span>
             <span class="b-text"><span class="b-name">Join the conversation</span><span class="b-sub">Issues &amp; discussions</span></span>
           </a>
-          <a class="banner hf" href="https://huggingface.co/LowAiorg" target="_blank" rel="noopener">
-            <span class="b-emoji">🤗</span>
-            <span class="b-text"><span class="b-name">Share a model</span><span class="b-sub">Hugging Face</span></span>
-          </a>
         </div>
 
-        <p class="join-note">
-          New here? Start with the <a href="https://github.com/LowAiorg" target="_blank" rel="noopener">contributing guide</a>,
-          browse <a href="https://github.com/LowAiorg" target="_blank" rel="noopener">good first issues</a>, or say hello in
-          <a href="https://github.com/LowAiorg" target="_blank" rel="noopener">discussions</a>. Building something small and
-          frugal? <a href="https://github.com/LowAiorg" target="_blank" rel="noopener">Propose it as a project</a> and we'll
-          help you shape it — or publish a model on <a href="https://huggingface.co/LowAiorg" target="_blank" rel="noopener">Hugging Face</a>.
-          Everything is open source and <a href="https://github.com/floveorg" target="_blank" rel="noopener">built in the open</a>.
-        </p>
 
-        <div class="cta">
-          <p class="cta-text">Ready to build something that asks for little?</p>
-          <div class="actions">
-            <a class="btn btn-primary" href="https://github.com/LowAiorg" target="_blank" rel="noopener">Start on GitHub</a>
-            <button class="btn btn-secondary open-article" type="button">Read the case for LowAI</button>
-          </div>
+        <button class="more-rows-btn contact-btn" type="button">Contact ▾</button>
+        <div class="more-rows">
+          <div class="crow crow-contact"><b>Hello</b><span>@lowai.org</span></div>
+        </div>
+        <div class="back-top-wrap">
+          <button class="back-to-top" type="button" id="backToTop" aria-label="Back to top of page">
+            <span class="bt-arrow" aria-hidden="true">↑</span>
+            <span class="bt-label">Back to top</span>
+          </button>
         </div>
       </div>
     </section>
@@ -1281,7 +1530,7 @@ code {
   <script>
     var body = document.body;
 
-    // --- Audience switcher: Welcome (splash) · User (Athenea) · Developer (full site) ---
+    // --- Audience switcher: Welcome (splash) · User (Atenia) · Developer (full site) ---
     var audBtns = document.querySelectorAll('.aud-btn');
     var article = document.getElementById('welcome-article');
     var support = document.getElementById('support');
@@ -1304,12 +1553,16 @@ code {
           else window.scrollTo({ top: 0, behavior: 'smooth' });
         } else {                                         // Tools / Community just scroll to their section
           setActive(v);
-          document.getElementById(v === 'community' ? 'community' : 'athenea').scrollIntoView({ behavior: 'smooth' });
+          document.getElementById(v === 'community' ? 'community' : 'atenia').scrollIntoView({ behavior: 'smooth' });
         }
       });
     });
     document.querySelectorAll('.wa-hide').forEach(function (btn) {
       btn.addEventListener('click', hideArticle);
+    });
+    var scrollNext = document.getElementById('scrollNext');
+    if (scrollNext) scrollNext.addEventListener('click', function () {
+      document.getElementById('atenia').scrollIntoView({ behavior: 'smooth' });
     });
     var openArticleBtn = document.querySelector('.open-article');
     if (openArticleBtn) openArticleBtn.addEventListener('click', function () {
@@ -1364,12 +1617,12 @@ code {
     rise(document.getElementById('riseRight'),
          [{ w: 'Tech', ms: 7000 }, { w: 'Cost', ms: 9000 }, { w: 'Consumption', ms: 11000 }]);
 
-    // --- "How Athenea works": 4 slides auto-advancing every 10s ---
+    // --- "How Atenia works": 4 slides auto-advancing every 10s ---
     (function () {
-      var root = document.getElementById('athenea-slides');
+      var root = document.getElementById('atenia-slides');
       if (!root) return;
       var slides = root.querySelectorAll('.slide');
-      var dotsWrap = document.getElementById('athenea-dots');
+      var dotsWrap = document.getElementById('atenia-dots');
       var idx = 0, timer;
       slides.forEach(function (_, i) {
         var d = document.createElement('button');
@@ -1472,22 +1725,28 @@ code {
     var moreRowsBtn = document.querySelector('.more-rows-btn');
     if (moreRowsBtn) moreRowsBtn.addEventListener('click', function () {
       var open = document.querySelector('.more-rows').classList.toggle('open');
-      moreRowsBtn.textContent = open ? 'Less about how we work ▲' : 'More about how we work ▾';
+      moreRowsBtn.textContent = open ? 'Contact ▲' : 'Contact ▾';
     });
 
-    // --- "I support it": compact panel right under the button — attach-yourself cards ---
+    // --- "Support": compact modal panel — attach-yourself cards ---
     (function () {
       var btn = document.getElementById('supportBtn');
       if (!btn || !support) return;
       btn.addEventListener('click', function () {
         var open = support.classList.toggle('open');
         if (open) { article.classList.remove('open'); setActive(''); }
-        btn.textContent = open ? 'Hide ✕' : 'I support it ✊';
+        btn.textContent = open ? 'Hide ✕' : 'Support';
       });
       var closeBtn = support.querySelector('.sp-close');
       if (closeBtn) closeBtn.addEventListener('click', function () {
         support.classList.remove('open');
-        btn.textContent = 'I support it ✊';
+        btn.textContent = 'Support';
+      });
+      support.addEventListener('click', function (e) {
+        if (e.target === support) { support.classList.remove('open'); btn.textContent = 'Support'; }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && support.classList.contains('open')) { support.classList.remove('open'); btn.textContent = 'Support'; }
       });
 
       var authConfirm = document.getElementById('authConfirm');
@@ -1510,18 +1769,11 @@ code {
       });
     })();
 
-    // --- "More reasons": chips flow out on click; click a chip to open Read more ---
+    // --- "Reasons": chips flow out on click; click a chip to open Read more ---
     (function () {
       var REASONS = [
-        "Your data never leaves your hands.",
         "No subscription is also a feature.",
-        "It runs on the computer you already own.",
-        "Enough compute is enough.",
-        "You can read every line that runs.",
-        "Privacy isn't a setting — it's the default.",
         "Frugal tools outlive their makers.",
-        "No server to go down at 3am.",
-        "The cloud is just someone else's computer.",
         "Repairable beats disposable.",
         "Small models, fully understood.",
         "Offline is a form of freedom.",
@@ -1529,8 +1781,13 @@ code {
         "Degrowth applies to compute too.",
         "A tiny house for your intelligence.",
         "Less energy, same answers.",
-        "No vendor decides your tomorrow.",
-        "Sovereignty over convenience."
+        "Sovereignty over convenience.",
+        "Open by default.",
+        "Frugal over flashy.",
+        "Local over cloud.",
+        "Repairable.",
+        "Documented.",
+        "Welcoming."
       ];
       var zone = document.querySelector('.reasons-zone');
       var btn = document.getElementById('moreReasons');
@@ -1542,7 +1799,7 @@ code {
         article.scrollIntoView({ behavior: 'smooth' });
       }
       btn.addEventListener('click', function () {
-        for (var i = 0; i < 5; i++) { spawn(REASONS[cursor % REASONS.length], i); cursor++; }
+        for (var i = 0; i < 2; i++) { spawn(REASONS[cursor % REASONS.length], i); cursor++; }
       });
       function spawn(text, i) {
         var b = document.createElement('div');
@@ -1578,7 +1835,322 @@ code {
       });
     })();
   </script>
-  <script src="../../apps/appy/flove-theme.js"></script>
+  <script>
+/* flove-theme.js — shared dark/light theme toggle for app launchers */
+/* Usage: include <script src="flove-theme.js"><\/script> in launcher HTML */
+/* Then add class="theme-toggle" to your toggle button */
+
+(function() {
+  'use strict';
+  
+  const STORAGE_KEY = 'flove-theme';
+  const DARK_CLASS = 'dark';
+  const DARK_MODE = 1;
+  const LIGHT_MODE = 0;
+  
+  // Get stored preference or follow system
+  function getStoredPreference() {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored !== null) {
+      return parseInt(stored, 10);
+    }
+    // Follow system preference
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? DARK_MODE : LIGHT_MODE;
+  }
+  
+  // Apply theme
+  function applyTheme(mode) {
+    if (mode === DARK_MODE) {
+      document.documentElement.classList.add(DARK_CLASS);
+    } else {
+      document.documentElement.classList.remove(DARK_CLASS);
+    }
+  }
+  
+  // Toggle theme
+  function toggleTheme() {
+    const current = document.documentElement.classList.contains(DARK_CLASS) ? DARK_MODE : LIGHT_MODE;
+    const next = current === DARK_MODE ? LIGHT_MODE : DARK_MODE;
+    applyTheme(next);
+    localStorage.setItem(STORAGE_KEY, next.toString());
+  }
+  
+  // Initialize on load
+  function init() {
+    applyTheme(getStoredPreference());
+    
+    // Add click handlers to all theme toggle buttons
+    const toggleButtons = document.querySelectorAll('.theme-toggle');
+    toggleButtons.forEach(button => {
+      button.addEventListener('click', toggleTheme);
+    });
+    
+    // Listen for system preference changes
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+      // Only follow system if no stored preference
+      if (localStorage.getItem(STORAGE_KEY) === null) {
+        applyTheme(e.matches ? DARK_MODE : LIGHT_MODE);
+      }
+    });
+  }
+  
+  // Run when DOM is ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+    // --- Context management systems: Agents.md addons phrases ---
+    (function () {
+      var PROFILES = {
+        plan: {
+          label: 'Plan & Review',
+          desc: 'For reviewing status, suggesting pending ideas, and structuring next steps with clear tradeoffs.',
+          phrases: [
+            "Route each need to its owner; read the owner's rules, not a copy.",
+            "Real data — follow the standards; write N/A or missing when a value is absent; never invent rows.",
+            "Numbered batches — use 01–0n for sections and one continuous 1–N sequence per batch.",
+            "Further polishings — suggest next steps at a similar conflict level; give the con of every suggestion.",
+            "Surface assumptions, tradeoffs, and uncertainty before they become rework.",
+            "Decision language — propose without confrontational language or overconfirming assumptions.",
+            "Summarize what changed, why, and any remaining risks.",
+            "When blocked, provide the best safe next action instead of guessing."
+          ]
+        },
+        code: {
+          label: 'Code & Fix',
+          desc: 'For implementing features, fixing bugs, and delivering reviewable code changes.',
+          phrases: [
+            "Preserve existing project conventions and patterns unless there is a clear reason to change them.",
+            "Changes — edit only what was asked; do not reformat the rest.",
+            "Favor small, reviewable steps and explain what was validated.",
+            "Call out likely regression risks or edge cases explicitly.",
+            "Use existing tools and scripts before introducing new dependencies.",
+            "Do not claim checks passed unless they were actually run.",
+            "Summarize what changed, why, and any remaining risks.",
+            "When blocked, provide the best safe next action instead of guessing."
+          ]
+        },
+        docs: {
+          label: 'Docs & Data',
+          desc: 'For docs, content cleanup, data hygiene, and structured reporting.',
+          phrases: [
+            "Duplicates — merge or delete; never add a third copy; integrate into existing chapters when possible.",
+            "Real data — follow the standards; write N/A or missing when a value is absent; never invent rows.",
+            "Pointers — always add full https://flove.org/... URLs; resolve locally first.",
+            "Numbered batches — use 01–0n for sections and one continuous 1–N sequence per batch.",
+            "Interaction — answer in the language of the last message; ask only when destructive or ambiguous.",
+            "Keep generated files and source-of-truth files clearly separated.",
+            "Summarize what changed, why, and any remaining risks.",
+            "Surface assumptions, tradeoffs, and uncertainty before they become rework."
+          ]
+        },
+        safe: {
+          label: 'Safe Refactor',
+          desc: 'For refactors, migrations, and changes where regressions or shared workflows matter.',
+          phrases: [
+            "Ask before destructive actions or changes that affect shared workflows.",
+            "Prefer reversible changes and note migration or rollback considerations.",
+            "Call out likely regression risks or edge cases explicitly.",
+            "Favor small, reviewable steps and explain what was validated.",
+            "Do not claim checks passed unless they were actually run.",
+            "Changes — edit only what was asked; do not reformat the rest.",
+            "Use existing tools and scripts before introducing new dependencies.",
+            "Summarize what changed, why, and any remaining risks."
+          ]
+        },
+        explore: {
+          label: 'Explore Fast',
+          desc: 'For quick exploration and low-risk tasks where token/attention cost matters most.',
+          phrases: [
+            "Changes — edit only what was asked; do not reformat the rest.",
+            "When blocked, provide the best safe next action instead of guessing.",
+            "Summarize what changed, why, and any remaining risks.",
+            "Ask before destructive actions or changes that affect shared workflows."
+          ]
+        },
+        flove: {
+          label: 'Flove',
+          phrases: [
+            "Changes — edit only what was asked; do not reformat the rest.",
+            "Duplicates — merge or delete; never add a third copy; integrate into existing chapters when possible.",
+            "Real data — follow the standards; write N/A or missing when a value is absent; never invent rows.",
+            "Interaction — answer in the language of the last message; ask only when destructive or ambiguous.",
+            "Pointers — always add full https://flove.org/... URLs; resolve locally first.",
+            "Numbered batches — use 01–0n for sections and one continuous 1–N sequence per batch.",
+            "Further polishings — suggest next steps at a similar conflict level; give the con of every suggestion.",
+            "Decision language — propose without confrontational language or overconfirming assumptions.",
+            "Route each need to its owner; read the owner's rules, not a copy.",
+            "Broaden the advisory decision profile to cover operating doubts and recommendations.",
+            "Advisory decisions change recommendations, not whether a question is asked.",
+            "Only a domain named in delegated removes a question; apply rules per case."
+          ]
+        }
+      };
+
+      var active = null;
+      var state = {};
+      Object.keys(PROFILES).forEach(function (k) {
+        state[k] = { phrases: PROFILES[k].phrases, items: PROFILES[k].phrases.map(function (t) { return { text: t, checked: false }; }), page: 0 };
+      });
+
+      var list = document.getElementById('phraseList');
+      var profileDesc = document.getElementById('profileDesc');
+      var moreBtn = document.getElementById('phrasesMore');
+      var resetBtn = document.getElementById('phrasesReset');
+      var managerBtn = document.getElementById('phrasesManager');
+      var copyBtn = document.getElementById('copyPromptBtn');
+      var copyOutput = document.getElementById('copyOutput');
+      var copyOutputText = document.getElementById('copyOutputText');
+      var status = document.getElementById('copyStatus');
+      var decisionWrap = document.getElementById('decisionProfileWrap');
+      var decisionCb = document.getElementById('decisionProfile');
+      var decisionExplain = document.getElementById('decisionProfileExplain');
+      if (!list || !copyBtn) return;
+
+      function visibleCount(d) { return d.page >= 5 ? d.items.length : 4 + d.page * 4; }
+      function render() {
+        document.querySelectorAll('.profile-chip').forEach(function (btn) {
+          var on = !!active && btn.getAttribute('data-profile') === active;
+          btn.classList.toggle('active', on);
+          btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        list.innerHTML = '';
+        if (!active) {
+          if (profileDesc) profileDesc.textContent = '';
+          if (moreBtn) moreBtn.classList.add('hidden');
+          if (resetBtn) resetBtn.classList.add('hidden');
+          if (managerBtn) managerBtn.classList.add('hidden');
+          if (decisionWrap) decisionWrap.hidden = true;
+          return;
+        }
+        var p = PROFILES[active];
+        var d = state[active];
+        if (profileDesc) profileDesc.textContent = p.desc || '';
+        d.items.slice(0, visibleCount(d)).forEach(function (item) {
+          var row = document.createElement('label');
+          row.className = 'phrase-item ' + (active === 'flove' ? 'group-flove' : 'group-pickleai');
+          var cb = document.createElement('input');
+          cb.type = 'checkbox'; cb.checked = item.checked;
+          cb.addEventListener('change', function () { item.checked = cb.checked; refreshOutput(); });
+          var ta = document.createElement('textarea');
+          ta.value = item.text;
+          ta.addEventListener('input', function () { item.text = ta.value; refreshOutput(); });
+          row.appendChild(cb); row.appendChild(ta); list.appendChild(row);
+        });
+        var atEnd = d.page >= 5 || visibleCount(d) >= d.items.length;
+        if (moreBtn) moreBtn.classList.toggle('hidden', atEnd);
+        if (resetBtn) resetBtn.classList.toggle('hidden', !atEnd);
+        if (managerBtn) managerBtn.classList.add('hidden');
+        if (decisionWrap) decisionWrap.hidden = active !== 'flove';
+      }
+      function buildPrompt() {
+        var groups = [];
+        Object.keys(PROFILES).forEach(function (k) {
+          var items = [];
+          state[k].items.forEach(function (item) { if (item.checked && item.text.trim()) items.push('- ' + item.text.trim()); });
+          if (items.length) groups.push('[' + PROFILES[k].label + ']\n' + items.join('\n'));
+        });
+        if (decisionCb && decisionCb.checked) {
+          groups.push('[Decisions profile]\n- Decisions profile: run a Decisions profile survey to analyze how I would deal with possible project-related and broader uncertainties. Ask targeted questions, summarize my preferences, and use them to guide recommendations while keeping case-by-case judgment explicit.');
+        }
+        if (!groups.length) return '';
+        return 'Please review the following instructions not to conflict with my actual ones (show me before editing if so) and add them directly to my AGENTS.md file if not:\n\n' + groups.join('\n\n');
+      }
+      function refreshOutput() {
+        if (copyOutput && !copyOutput.hidden) {
+          copyOutput.hidden = true;
+          if (status) status.textContent = 'Selections changed — Copy prompt to refresh.';
+        }
+      }
+      document.querySelectorAll('.profile-chip').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          active = btn.getAttribute('data-profile');
+          if (copyOutput) copyOutput.hidden = true;
+          if (status) status.textContent = '';
+          render();
+        });
+      });
+      if (moreBtn) moreBtn.addEventListener('click', function () { if (!active) return; var d = state[active]; if (d.page < 5) { d.page += 1; render(); } });
+      if (resetBtn) resetBtn.addEventListener('click', function () {
+        if (!active) return;
+        var d = state[active];
+        d.items.forEach(function (item, i) { item.text = d.phrases[i]; item.checked = false; });
+        d.page = 0; render(); if (status) status.textContent = 'Reset to defaults.';
+      });
+      function fallbackCopy(text, done) {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) { if (status) status.textContent = 'Copy failed.'; }
+        document.body.removeChild(ta);
+      }
+      if (copyBtn) copyBtn.addEventListener('click', function () {
+        var text = copyOutput && !copyOutput.hidden ? copyOutputText.value : buildPrompt();
+        if (!text.trim()) { if (status) status.textContent = 'Select at least one phrase.'; return; }
+        if (copyOutput) { copyOutput.hidden = false; copyOutputText.value = text; }
+        function done() { if (status) status.textContent = ''; }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
+        else fallbackCopy(text, done);
+      });
+      if (decisionCb) decisionCb.addEventListener('change', function () { if (decisionExplain) decisionExplain.hidden = !decisionCb.checked; refreshOutput(); });
+      render();
+    })();
+
+    // --- Read more opens full comparison ---
+    (function(){
+      var btn = document.getElementById('whyPickleAI');
+      var modal = document.getElementById('whyPickleFull');
+      if (!btn || !modal) return;
+      btn.addEventListener('click', function(){ modal.classList.add('open'); modal.setAttribute('aria-hidden','false'); modal.removeAttribute('inert'); });
+    })();
+
+    // --- CMS skills expandable items + modal ---
+    (function () {
+      document.querySelectorAll('.cms-item').forEach(function (item) {
+        item.addEventListener('click', function (e) {
+          if (e.target.closest('a')) return;
+          var open = item.classList.toggle('open');
+          var head = item.querySelector('.cms-item-head');
+          if (head) head.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      });
+      var modal = document.getElementById('cmsModal');
+      var openBtn = document.getElementById('cmsReadMore');
+      var closeBtn = document.getElementById('cmsModalClose');
+      if (!modal || !openBtn) return;
+      function close() { modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); modal.setAttribute('inert', ''); }
+      openBtn.addEventListener('click', function () { modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false'); modal.removeAttribute('inert'); });
+      if (closeBtn) closeBtn.addEventListener('click', close);
+      modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) close(); });
+    })();
+
+
+    // --- Why Pickle full article modal ---
+    (function () {
+      var modal = document.getElementById('whyPickleFull');
+      var closeBtn = document.getElementById('whyPickleFullClose');
+      var backBtn = document.getElementById('whyPickleFullBack');
+      if (!modal) return;
+      function close() { modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); modal.setAttribute('inert', ''); }
+      if (closeBtn) closeBtn.addEventListener('click', close);
+      if (backBtn) backBtn.addEventListener('click', close);
+      modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) close(); });
+    })();
+
+    // --- Back to top ---
+    (function () {
+      var btn = document.getElementById('backToTop');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+</script>
 
 </body>
 </html>
