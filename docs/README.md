@@ -2,8 +2,9 @@
 
 The docsify wiki served at **https://lowai.org/docs/** — a local, private and more human AI.
 
-- **Homepage:** `wiki.md` (the standard docsify file; no sidebar).
-- **No build step.** Add a `.md` file to this folder and link it from `wiki.md`.
+- **Homepage:** `wiki.md` (the standard docsify file).
+- **Sidebar:** `_sidebar.md` mirrors the folder tree. Add or move a `.md` file,
+  then run `python3 docs/build-sidebar.py` to regenerate it.
 - **Section URLs:** every `##` heading gets a direct route, e.g.
   `/docs/#/wiki?id=what-lowai-is`.
 - **Vendor:** docsify, search, copy-code, docsify-edit and Turndown live in
@@ -34,11 +35,18 @@ same button is **Save**.
 
 ```
 docs/
-├── index.html      # docsify config: homepage wiki.md, no sidebar
-├── wiki.md         # the main page
+├── index.html          # docsify config: homepage wiki.md + sidebar
+├── wiki.md             # the main page
+├── _sidebar.md         # generated from the folder tree
+├── build-sidebar.py    # regenerate _sidebar.md after adding pages
+├── why/why.md
+├── community/community.md
+├── tools/
+│   ├── inference-engine.md
+│   └── context-management-systems.md
 ├── favicon.svg
-├── serve_edit.py   # local static server + save API
-└── vendor/         # docsify + docsify-edit + Turndown + vue.css
+├── serve_edit.py       # local static server + save API
+└── vendor/             # docsify + docsify-edit + Turndown + vue.css
 ```
 
 The folder is served directly at `/docs/`; the source of truth is this folder.

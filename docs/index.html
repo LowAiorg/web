@@ -29,9 +29,27 @@
       font-family:var(--sans);
       line-height:1.65;
     }
-    /* no sidebar: the wiki is a single full-width column */
-    .sidebar, .sidebar-toggle, .app-nav{ display:none !important; }
-    .content{ left:0 !important; top:0 !important; padding-top:var(--topbar-h); scroll-padding-top:calc(var(--topbar-h) + 16px); }
+    /* the sidebar mirrors docs/; content sits to its right under the topbar */
+    .sidebar{
+      top:var(--topbar-h); bottom:0; width:300px;
+      background:linear-gradient(180deg,var(--panel),var(--bg));
+      border-right:1px solid var(--line);
+      color:var(--mut);
+      padding:18px 0 40px;
+    }
+    .sidebar > .app-name{ display:none; }
+    .sidebar .app-name{ font-family:var(--sans); font-weight:800; letter-spacing:-.01em; padding:0 22px 10px; }
+    .sidebar .app-name a{ color:var(--ink); }
+    .sidebar .app-name img{ max-height:28px; width:auto; border-radius:6px; margin-right:.4rem; vertical-align:middle; }
+    .sidebar ul li a{ color:var(--mut); }
+    .sidebar ul li a:hover{ color:var(--ink); }
+    .sidebar ul li.active>a{ color:var(--sig); border-right-color:var(--sig); font-weight:600; }
+    .sidebar ul li strong{ color:var(--ink); font-weight:700; }
+    .content{ left:300px; top:var(--topbar-h); padding-top:0; scroll-padding-top:calc(var(--topbar-h) + 16px); }
+    @media (max-width:768px){
+      .sidebar{ top:0; }
+      .content{ left:0; top:0; padding-top:var(--topbar-h); }
+    }
     .markdown-section{
       max-width:52rem; margin:0 auto; padding:42px clamp(18px,4vw,48px) 72px;
     }
@@ -121,9 +139,11 @@
 
   window.$docsify = {
     name: 'lowAI docs',
+    logo: 'favicon.svg',
     homepage: 'wiki.md',
+    loadSidebar: '_sidebar.md',
     relativePath: true,
-    subMaxLevel: 3,
+    subMaxLevel: 0,
     auto2top: true,
     maxLevel: 4,
     search: {

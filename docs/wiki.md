@@ -36,6 +36,10 @@ community live at [github.com/LowAiorg](https://github.com/LowAiorg).
 
 ## Docs map
 
+- [Why lowAI](#/why/why)
+- [Community](#/community/community)
+- [Tools · Inference engine](#/tools/inference-engine)
+- [Tools · Context Management Systems](#/tools/context-management-systems)
 - [What lowAI is](#/wiki?id=what-lowai-is)
 - [Atenia](#/wiki?id=atenia)
 - [How it stays local](#/wiki?id=how-it-stays-local)
