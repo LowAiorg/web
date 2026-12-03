@@ -1,0 +1,23 @@
+# Hugo config for the lowAI blog. The source lives in blog/; ./build-blog.sh
+# builds into ../public/blog/ so Astro copies it to https://lowai.org/blog/.
+baseURL = "https://lowai.org/blog/"
+defaultContentLanguage = "en"
+title = "lowAI · blog"
+theme = "lowailite"
+enableRobotsTXT = true
+enableEmoji = true
+
+[params]
+  description = "Notes from lowAI — local, free and frugal AI."
+  tagline = "less cloud · more local"
+
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+
+[markup.goldmark.renderer]
+  unsafe = true   # allow hand-tuned HTML in posts
+
+[markup.highlight]
+  noClasses = false
+  lineNos = false

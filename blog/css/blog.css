@@ -1,0 +1,135 @@
+/* lowailite — minimal, zero-JS blog theme for lowAI. One stylesheet.
+   Same layout as the flove blog, with the lowAI palette: night paper,
+   violet accent, green signal. */
+:root{
+  --bg:#0a0a0f; --panel:#12121a; --panel-2:#171722; --line:#1e1e2e;
+  --ink:#e4e4e7; --soft:#888899;
+  --acc:#6c5ce7; --sig:#00e676;
+  --grad:linear-gradient(90deg,#6c5ce7,#00bcd4,#00e676);
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --measure:68ch;
+}
+*{ box-sizing:border-box; }
+html{ font-size:17px; -webkit-text-size-adjust:100%; }
+body{
+  margin:0; background:
+    radial-gradient(900px 560px at 50% -8%, rgba(108,92,231,.16), transparent 60%),
+    radial-gradient(760px 620px at 110% 110%, rgba(0,230,118,.07), transparent 55%),
+    var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  line-height:1.65; text-rendering:optimizeLegibility;
+}
+a{ color:inherit; text-decoration:none; }
+a:hover{ text-decoration:underline; text-decoration-color:var(--sig); text-underline-offset:3px; }
+.post p a, .post li a, .post h2 a, .post blockquote a{ font-weight:600; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; }
+.post p a:hover, .post li a:hover, .post h2 a:hover, .post blockquote a:hover{ text-decoration-color:var(--sig); }
+.wrap{ max-width:var(--measure); margin:0 auto; padding:0 1.3rem; }
+
+.site-head{
+  max-width:var(--measure); margin:0 auto; padding:1.6rem 1.3rem .9rem;
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.6rem;
+}
+
+/* Brand = logo + "lowAI blog", doubling as a click-to-open CSS-only menu (0-JS). */
+.brand-menu{ position:relative; }
+.brand{
+  display:inline-flex; align-items:center; gap:.42rem;
+  font:800 1.15rem/1 var(--sans); letter-spacing:-.01em; cursor:pointer;
+}
+.brand::-webkit-details-marker{ display:none; }
+.brand{ list-style:none; }
+.brand::after{
+  content:"▾"; color:var(--soft); font-size:.7em; font-weight:600;
+  margin-left:.1rem; transition:transform .18s ease;
+}
+.brand-menu[open] .brand::after{ transform:rotate(180deg); }
+.brand-mark{ display:inline-flex; }
+.brand-mark .logo{ display:block; border-radius:8px; }
+.brand-sub{ color:var(--soft); font-weight:500; }
+
+.brand-drop{
+  position:absolute; top:calc(100% + .55rem); left:0; z-index:30;
+  min-width:11.5rem; display:flex; flex-direction:column; gap:.1rem;
+  padding:.4rem; background:var(--panel);
+  border:1px solid var(--line); border-radius:14px;
+  box-shadow:0 10px 34px rgba(0,0,0,.35);
+}
+.brand-drop a{
+  padding:.5rem .7rem; border-radius:9px;
+  font-size:.95rem; font-weight:500; color:var(--ink);
+}
+.brand-drop a:hover{ background:rgba(108,92,231,.16); text-decoration:none; }
+.post-meta .cat{ font-weight:600; color:var(--ink); }
+.post-meta .cat:hover{ text-decoration:underline; }
+
+/* Categories as a tab strip above the post list on the home. */
+.home-cats{
+  display:flex; flex-wrap:wrap; gap:.15rem; margin:1.6rem 0 0;
+  border-bottom:1.5px solid var(--line);
+}
+.home-cats:empty{ display:none; }
+.home-cats a{
+  font-size:.9rem; font-weight:600; color:var(--soft);
+  padding:.5rem .95rem; margin-bottom:-1.5px;
+  border:1.5px solid transparent; border-bottom:none;
+  border-radius:11px 11px 0 0;
+  transition:color .18s ease, background .18s ease, border-color .18s ease;
+}
+.home-cats a:hover{
+  text-decoration:none; color:var(--ink);
+  border-color:var(--line); border-bottom-color:transparent;
+  background:rgba(108,92,231,.12);
+}
+
+/* Feed link + empty state on category pages. */
+.cat-feed{
+  display:inline-block; margin-top:.6rem; font-size:.82rem; font-weight:600;
+  color:var(--soft); border:1px solid var(--line); border-radius:999px;
+  padding:.32rem .8rem; transition:color .18s ease, border-color .18s ease;
+}
+.cat-feed:hover{ text-decoration:none; color:var(--ink); border-color:var(--sig); }
+.post-list .empty{ color:var(--soft); font-style:italic; }
+
+.site-nav a{ color:var(--soft); font-size:.92rem; }
+
+/* The intro is visible on the home by default; the About link still anchors
+   to it. (The flove blog hides it until #about; lowAI has no posts yet, so the
+   page needs its context up front.) */
+.intro{
+  display:block; scroll-margin-top:1rem;
+  padding:1.1rem 0 1rem; margin-bottom:.4rem; border-bottom:1px solid var(--line);
+  animation:intro-in .25s ease;
+}
+@keyframes intro-in{ from{ opacity:0; transform:translateY(-4px); } to{ opacity:1; transform:none; } }
+.intro h1{ font:700 2rem/1.15 var(--sans); margin:.2rem 0 .1rem; }
+.intro h1.tagline{
+  font-size:1.9rem; font-weight:700;
+  color:var(--ink); margin:.2rem 0 1rem;
+}
+.tagline{ color:var(--soft); margin:.1rem 0 1rem; }
+
+.post-list{ list-style:none; margin:1.2rem 0 0; padding:0; }
+.post-list li{ padding:1rem 0; border-top:1px solid var(--line); }
+.post-link{ display:flex; align-items:baseline; justify-content:space-between; gap:1rem; }
+.post-title{ font-weight:650; font-size:1.15rem; }
+.post-list time{ color:var(--soft); font-size:.85rem; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.post-sum{ color:var(--soft); margin:.35rem 0 0; font-size:.95rem; }
+
+.post h1{ font:700 2rem/1.2 var(--sans); margin:.6rem 0 .2rem; }
+.post-meta{ color:var(--soft); font-size:.88rem; margin:0 0 1.4rem; }
+.tag{ background:rgba(108,92,231,.18); border-radius:999px; padding:.06em .6em; font-size:.8rem; }
+.post :is(h2,h3){ font-family:var(--sans); font-weight:700; margin-top:2rem; line-height:1.25; }
+.post p{ margin:1rem 0; }
+.post img{ max-width:100%; height:auto; border-radius:12px; }
+.post pre{ background:var(--panel); border:1px solid var(--line); padding:1rem; border-radius:10px; overflow-x:auto; font-size:.9rem; }
+.post code{ font-family:var(--mono); font-size:.9em; }
+.post blockquote{ margin:1.2rem 0; padding:.2rem 0 .2rem 1.1rem; border-left:3px solid; border-image:var(--grad) 1; color:var(--soft); }
+
+.back{ margin:2.5rem 0 0; }
+.site-foot{
+  max-width:var(--measure); margin:3rem auto 2rem; padding:1.4rem 1.3rem 0;
+  border-top:1px solid var(--line); color:var(--soft); font-size:.85rem; text-align:center;
+}
+.site-foot a{ color:var(--sig); }

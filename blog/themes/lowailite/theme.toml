@@ -1,0 +1,9 @@
+name = "lowailite"
+license = "CC-BY-SA-4.0"
+licenselink = "https://creativecommons.org/licenses/by-sa/4.0/"
+description = "Minimal, zero-JS blog theme for lowAI — one stylesheet, system-friendly fonts, the lowAI palette."
+homepage = "https://lowai.org/"
+min_version = "0.100.0"
+
+[author]
+  name = "Marc (marcflove)"

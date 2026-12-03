@@ -1,0 +1,26 @@
+{{ define "main" }}
+  <section class="intro" id="about" tabindex="-1">
+    {{ with .Site.Params.tagline }}<p class="tagline">{{ . }}</p>{{ end }}
+    {{ .Content }}
+  </section>
+  <nav class="home-cats" aria-label="categories">
+    {{ range $name, $pages := .Site.Taxonomies.categories }}
+      {{ with site.GetPage (printf "/categories/%s" ($name | urlize)) }}
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{ end }}
+    {{ end }}
+  </nav>
+  <ul class="post-list">
+    {{ range (where .Site.RegularPages "Type" "posts").ByDate.Reverse }}
+    <li>
+      <a class="post-link" href="{{ .RelPermalink }}">
+        <span class="post-title">{{ .Title }}</span>
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>
+      </a>
+      {{ with .Summary }}<p class="post-sum">{{ . | plainify | truncate 160 }}</p>{{ end }}
+    </li>
+    {{ else }}
+    <li class="empty">Nothing here yet — the first post is on its way.</li>
+    {{ end }}
+  </ul>
+{{ end }}

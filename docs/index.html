@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="lowAI docs — local, free and frugal AI. The wiki for the lowAI project and Atenia.">
+  <title>lowAI docs</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="vendor/vue.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0a0a0f; --panel:#12121a; --panel-2:#171722; --line:#1e1e2e;
+      --ink:#e4e4e7; --mut:#888899; --acc:#6c5ce7; --sig:#00e676;
+      --theme-color:var(--acc);
+      --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+      --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+      --topbar-h:52px;
+    }
+    html,body{ min-height:100%; scroll-padding-top:calc(var(--topbar-h) + 16px); }
+    body{
+      background:
+        radial-gradient(1000px 640px at 88% -12%, rgba(108,92,231,.16), transparent 60%),
+        radial-gradient(860px 560px at -8% 112%, rgba(0,230,118,.07), transparent 58%),
+        var(--bg);
+      color:var(--ink);
+      font-family:var(--sans);
+      line-height:1.65;
+    }
+    /* no sidebar: the wiki is a single full-width column */
+    .sidebar, .sidebar-toggle, .app-nav{ display:none !important; }
+    .content{ left:0 !important; top:0 !important; padding-top:var(--topbar-h); scroll-padding-top:calc(var(--topbar-h) + 16px); }
+    .markdown-section{
+      max-width:52rem; margin:0 auto; padding:42px clamp(18px,4vw,48px) 72px;
+    }
+    .markdown-section h1,.markdown-section h2,.markdown-section h3,.markdown-section h4,.markdown-section strong{
+      color:var(--ink); font-family:var(--sans); font-weight:700; letter-spacing:-.015em;
+    }
+    .markdown-section .anchor span{ color:var(--ink) !important; }
+    .markdown-section :is(h1,h2,h3,h4){ scroll-margin-top:calc(var(--topbar-h) + 16px); }
+    .markdown-section h1{ font-size:clamp(2rem,4vw,2.6rem); }
+    .markdown-section h2{ font-size:1.55rem; margin-top:2.6rem; padding-top:.4rem; border-top:1px solid var(--line); }
+    .markdown-section h3{ font-size:1.18rem; margin-top:2rem; }
+    .markdown-section a{ color:var(--sig); font-weight:600; }
+    .markdown-section a:hover{ text-decoration:underline; text-underline-offset:3px; }
+    .markdown-section p,.markdown-section li{ color:var(--ink); }
+    .markdown-section em{ color:var(--mut); }
+    .markdown-section blockquote{ border-left:3px solid var(--acc); color:var(--mut); }
+    .markdown-section code{ font-family:var(--mono); color:var(--sig); background:rgba(0,230,118,.1); }
+    .markdown-section pre,.markdown-section pre>code{ background:var(--panel); color:var(--ink); border:1px solid var(--line); }
+    .markdown-section pre{ border-radius:12px; }
+    .markdown-section td,.markdown-section th{ border-color:var(--line); }
+    .markdown-section tr{ border-top-color:var(--line); }
+    .markdown-section tr:nth-child(2n){ background:rgba(108,92,231,.07); }
+    .markdown-section hr{ border-bottom-color:var(--line); }
+    .search input{ background:var(--panel); border-bottom-color:var(--line); color:var(--ink); }
+    .search .results-panel{ background:var(--panel); border:1px solid var(--line); }
+    .search a{ color:var(--ink); }
+    .search .search-keyword{ color:var(--sig); }
+    .docsify-copy-code-button{ background:var(--panel-2); border:1px solid var(--line); color:var(--mut); }
+    /* the docsify-edit button + toolbar keep the lowAI palette */
+    #docsify-edit-open{ background:var(--panel) !important; color:var(--sig) !important; border-color:var(--sig) !important; }
+    #docsify-edit-bar{ background:var(--panel) !important; border-color:var(--line) !important; color:var(--ink) !important; }
+    #docsify-edit-bar button{ color:var(--ink) !important; }
+    #docsify-edit-bar button.primary{ background:var(--acc) !important; border-color:var(--acc) !important; color:#fff !important; }
+    #docsify-edit-toast{ background:var(--panel) !important; color:var(--ink) !important; border:1px solid var(--line) !important; }
+
+    /* top strip: brand + the three ways out */
+    .topbar{
+      display:flex !important;
+      position:fixed; top:0; left:0; right:0; height:var(--topbar-h); z-index:50;
+      display:flex; align-items:center; gap:1.1rem; padding:0 clamp(16px,4vw,28px);
+      background:rgba(10,10,15,.86); backdrop-filter:saturate(1.4) blur(12px);
+      border-bottom:1px solid var(--line);
+    }
+    .topbar a{ color:var(--mut); text-decoration:none; font-size:.86rem; font-weight:600; letter-spacing:.02em; }
+    .topbar a:hover{ color:var(--ink); }
+    .topbar .brand{ color:var(--ink); font-size:1rem; font-weight:800; letter-spacing:-.02em; margin-right:auto; }
+    .topbar .brand span{ color:var(--acc); font-weight:700; }
+    @media (max-width:640px){ .topbar{ gap:.8rem; } .topbar a{ font-size:.8rem; } }
+  </style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="lowAI">
+  <a class="brand" href="/">lowAI <span>docs</span></a>
+  <a href="/">Home</a>
+  <a href="/blog/">Blog</a>
+  <a href="https://github.com/LowAiorg" target="_blank" rel="noopener">GitHub</a>
+</nav>
+
+<div id="app">Loading the lowAI docs…</div>
+
+<script src="vendor/docsify-edit.js"></script>
+<script>
+  /* Section anchors: docsify's own slugify keeps the middle dot and prefixes
+     leading digits with _, so links like #/wiki?id=local-setup never matched.
+     Add docsify's :id=<slug> to each heading using the same GitHub-style slug
+     the links already use. The Markdown saved by docsify-edit is untouched. */
+  function docsifySectionAnchors(){
+    function slug(text){
+      return text.replace(/\[([^\]]+)\]\([^)]*\)/g,'$1')
+        .replace(/<[^>]*>/g,'')
+        .trim().toLowerCase()
+        .replace(/[^\w\s-]/g,'')
+        .replace(/\s/g,'-');
+    }
+    return { hook: { beforeEach: function(md){
+      return md.split(/(```[\s\S]*?```|~~~[\s\S]*?~~~)/g).map(function(part){
+        if (/^[`~]{3}/.test(part)) return part;
+        return part.replace(/(^#{1,6})\s+(.+)$/gm, function(line, hashes, title){
+          if (/(?:^|\s):id=/.test(title)) return line;
+          return hashes + ' ' + title + ' :id=' + slug(title);
+        });
+      }).join('');
+    } } };
+  }
+
+  window.$docsify = {
+    name: 'lowAI docs',
+    homepage: 'wiki.md',
+    relativePath: true,
+    subMaxLevel: 3,
+    auto2top: true,
+    maxLevel: 4,
+    search: {
+      placeholder: 'Search the docs…',
+      noData: 'No matches.',
+      depth: 4
+    },
+    copyCode: {
+      buttonText: 'copy',
+      successText: 'copied'
+    },
+    edit: {
+      endpoint: '/__edit',
+      scope: 'docs',
+      copy: true,             /* static web → the Save button copies Markdown */
+      paths: {
+        turndown: 'vendor/turndown.min.js',
+        gfm: 'vendor/turndown-plugin-gfm.min.js'
+      }
+    },
+    plugins: [window.DocsifyEdit && DocsifyEdit.plugin, docsifySectionAnchors].filter(Boolean)
+  };
+</script>
+<script src="vendor/docsify.min.js"></script>
+<script src="vendor/search.min.js"></script>
+<script src="vendor/docsify-copy-code.min.js"></script>
+</body>
+</html>
