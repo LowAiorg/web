@@ -40,7 +40,7 @@ window.LOWAI_I18N = {
 
     /* ---------- Splash / philosophy ---------- */
     "AI saves us effort": "La IA nos ahorra esfuerzo",
-    "Initiative to bring AI to everyone": "Iniciativa para llevar la IA a todo el mundo",
+    "Initiative for a local, private and more human AI": "Iniciativa por una IA local, privada y más humana",
     "We save AI effort": "Ahorramos esfuerzo a la IA",
     "Sign the claim": "Firma la declaración",
     "Nostr key": "Clave Nostr",
@@ -610,7 +610,7 @@ window.LOWAI_I18N = {
     "Traceability rules over optimization — the rule the whole lab is built on.": "La trazabilidad manda sobre la optimización: la regla sobre la que se construye todo el laboratorio.",
     "Run it on your own machine": "Ejecútalo en tu propia máquina",
     "ihengine is part of the LowAI lab. Read the source, build the package, bring a GGUF, and keep the evidence.": "ihengine forma parte del laboratorio LowAI. Lee el código, construye el paquete, trae un GGUF y conserva la evidencia.",
-    "Initiative to bring AI to everyone. Local, free and frugal by default.": "Iniciativa para llevar la IA a todo el mundo. Local, libre y frugal por defecto.",
+    "Initiative for a local, private and more human AI. Local, free and frugal by default.": "Iniciativa por una IA local, privada y más humana. Local, libre y frugal por defecto.",
     "ihengine is experimental. Numbers come from the declared lab host, not a production SLA.": "ihengine es experimental. Las cifras provienen del host declarado del laboratorio, no de un SLA de producción.",
     "Built in the open by the LowAI community. No tracking, no cookies.": "Construido en abierto por la comunidad LowAI. Sin rastreo, sin cookies."
   },
