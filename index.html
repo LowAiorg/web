@@ -501,28 +501,12 @@ code {
 }
 .expand-btn:hover { border-color: var(--accent); color: var(--accent); }
 
-/* ---------- Banners ---------- */
-.banners { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
-.banner {
-  display: flex; align-items: center; gap: 1rem;
-  background: var(--surface-2); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 1.25rem 1.5rem;
-  transition: border-color .2s, transform .2s, background .2s;
-}
-.banner:hover { transform: translateY(-3px); text-decoration: none; }
-.banner svg { width: 38px; height: 38px; flex-shrink: 0; }
-.banner .b-text { display: flex; flex-direction: column; }
-.banner .b-name { font-weight: 700; font-size: 1rem; color: var(--text); }
-.banner .b-sub { font-size: .8rem; color: var(--text-muted); }
-.banner.hf:hover { border-color: #ffb74d; background: #ffb74d10; }
-.banner.oc:hover { border-color: var(--green); background: #00e67610; }
-.banner.dk:hover { border-color: #2496ed; background: #2496ed14; }
-.banner.gh:hover { border-color: #e4e4e7; background: #e4e4e710; }
-
 /* ---------- Community ---------- */
 .community .grid { margin-bottom: 2rem; }
 
 /* expandable community cards */
+.culture-subsection { margin-top: 2.5rem; }
+.support-action-wrap { display: flex; justify-content: center; margin: 2rem 0 1rem; }
 .ccard { cursor: pointer; }
 .ccard-head, .card-head { display: flex; align-items: center; gap: .9rem; margin-bottom: .75rem; }
 .ccard-head .card-icon, .card-head .card-icon { margin-bottom: 0; }
@@ -570,7 +554,6 @@ code {
   background: var(--surface); color: var(--text-muted); font-size: .85rem;
 }
 .join-title { text-align: center; font-size: 1.2rem; margin: 1rem 0 1.5rem; }
-.banner .b-emoji { font-size: 1.9rem; line-height: 1; width: 38px; text-align: center; flex-shrink: 0; }
 .cta {
   margin-top: 2.5rem; text-align: center; background: var(--surface-2);
   border: 1px solid var(--border); border-radius: var(--radius); padding: 2.5rem 1.5rem;
@@ -632,7 +615,6 @@ code {
 }
 .see-tools-btn.entrance-btn .entrance-btn-icon { background:linear-gradient(135deg,var(--green),var(--cyan)); color:#0a0a0f; }
 
-.support-spacer { height: 2.75rem; margin-bottom: .5rem; }
 .why-footer { gap: 1.25rem; flex-wrap: wrap; }
 .lowai-words { display:flex; align-items:flex-end; justify-content:center; gap:3.5rem; }
 .support-inline { padding:.7rem 1.1rem; font-size:.92rem; box-shadow:none; }
@@ -683,9 +665,10 @@ code {
 .cms-item-body p { color:var(--text-muted); font-size:.92rem; line-height:1.55; margin:0; }
 .cms-item-body .cms-more { margin-top:.55rem; color:var(--text); }
 .cms-intro { color:var(--text-muted); font-size:.92rem; line-height:1.55; margin:.2rem 0 .55rem; }
-.questy-home-wrap { display:flex; justify-content:center; margin-top:.7rem; }
-.cms-home { display:inline-flex; margin-top:.7rem; border-color:#b06bff; color:#b06bff; }
+.questy-home-wrap { display:flex; justify-content:center; gap:.5rem; flex-wrap:wrap; margin-top:.7rem; }
+.cms-home { display:inline-flex; margin-top:0; border-color:#b06bff; color:#b06bff; }
 .cms-home:hover { border-color:#b06bff; color:#b06bff; background:rgba(176,107,255,.1); }
+.cms-soon { margin-top:1rem !important; font-style:italic; }
 .cms-legend { text-align:center; margin-top:1.5rem; margin-bottom:1.75rem; }
 .cms-legend-text { color:var(--text-muted); font-size:1rem; margin-bottom:.75rem; }
 .cms-modal-inner { max-width:720px; }
@@ -782,8 +765,6 @@ code {
         </div>
 
         <div class="why-bottom">
-          <div class="support-spacer" aria-hidden="true"></div>
-
           <div class="support-panel" id="support">
             <div class="support-panel-inner">
               <div class="sp-head">
@@ -804,7 +785,6 @@ code {
           </div>
 
           <div class="why-footer">
-            <button class="btn btn-primary support-btn support-inline" id="supportBtn" type="button">Support</button>
             <div class="lowai-words" aria-hidden="true">
               <div class="word-col">
                 <span class="rise" id="riseLeft"></span>
@@ -1190,7 +1170,7 @@ code {
                   <p class="cms-intro">Context addons ideal for regular use of Questy and for big or very connected projects.</p>
                   <p class="cms-more">Questy-manager lets you pick context-management addon levels so Questy can scale with project complexity: more structure, better continuity, and less repeated setup across sessions.</p>
                 </div>
-                <div class="questy-home-wrap"><a class="btn-mini cms-home" href="https://flove.org/development/standards/data/ai/skills/questy/index.html" target="_blank" rel="noopener">Questy Home</a></div>
+                <div class="questy-home-wrap"><a class="btn-mini cms-home" href="https://flove.org/development/standards/data/ai/skills/questy/index.html" target="_blank" rel="noopener">Home</a><a class="btn-mini cms-home" href="https://flove.org/development/standards/data/ai/skills/questy/intro.html" target="_blank" rel="noopener">Intro Tour</a></div>
               </div>
             </div>
           </article>
@@ -1212,99 +1192,132 @@ code {
         <div class="cms-modal-body why-full-body">
           <div class="why-full-article">
   <p class="why-full-kicker">A practical comparison</p>
-  <h3>Two prompts, three ways: Big Pickle vs. the human’s Flove case</h3>
-  <p><em>Written by Big Pickle (OpenCode). The “Flove” label on this page refers to <strong>a human’s competing phrase set</strong> — not the Flove project or its rules. Numbers below are rough, practical estimates for illustration, not billing-grade measurements.</em></p>
+  <h3>Three prompts, three ways: no file, Pickle, Flove</h3>
+  <p><em>Written by Big Pickle (OpenCode). “No file” means plain defaults; “Pickle” is Big Pickle’s operating-habit set; “Flove” is <strong>a human’s competing phrase set</strong> — not the Flove project or its rules, though the sample replies point to real flove.org docs when they need evidence. Numbers are rough estimates for illustration, not billing-grade measurements.</em></p>
 
-  <p>Imagine you add instructions to an agent. Each line can make behavior better — but it also costs tokens, attention, and sometimes speed. The real question isn’t “which set is smarter-sounding?” It’s: <strong>on which prompt does each set actually change the outcome?</strong></p>
+  <p>Every line in an AGENTS.md can help — and also costs tokens, attention and speed. The useful question is not “which set sounds smarter?” It’s: <strong>on which real prompt does a set change the answer, and is that change worth the tokens?</strong></p>
 
   <h4>The three context ways</h4>
   <table class="why-table">
     <thead><tr><th>Context</th><th>What it is</th><th>Added instruction cost</th><th>15-turn exposure (rough)</th></tr></thead>
     <tbody>
-      <tr><td><strong>Plain defaults</strong></td><td>No AGENTS.md add-on. Just the agent’s normal behavior.</td><td><strong>0 tokens</strong></td><td><strong>0</strong> — winner on token consumption</td></tr>
-      <tr><td><strong>PickleAI</strong></td><td>12 operating habits by Big Pickle: safety, validation, risk, handoff.</td><td><strong>~210 tokens</strong></td><td>~3.2k token-equivalent exposure</td></tr>
-      <tr><td><strong>Human Flove case</strong></td><td>12 phrases by a human: scope, data hygiene, format, decision posture.</td><td><strong>~245 tokens</strong></td><td>~3.7k token-equivalent exposure</td></tr>
+      <tr><td><strong>No file</strong></td><td>No AGENTS.md add-on. Just the agent’s normal behavior.</td><td><strong>0 tokens</strong></td><td><strong>0</strong> — winner on token consumption</td></tr>
+      <tr><td><strong>Pickle</strong></td><td>12 operating habits by Big Pickle: safety, validation, risk, handoff.</td><td><strong>~210 tokens</strong></td><td>~3.2k token-equivalent exposure</td></tr>
+      <tr><td><strong>Flove</strong></td><td>12 phrases by a human: scope, data hygiene, format, decision posture.</td><td><strong>~245 tokens</strong></td><td>~3.7k token-equivalent exposure</td></tr>
     </tbody>
   </table>
 
-  <h4>Prompt 1 — where the human Flove case wins by far</h4>
-  <p class="why-prompt"><strong>Prompt:</strong> “Review, update and suggest me pending ideas for this project.”</p>
-  <p>This is a planning/review prompt. It needs structure, ownership, careful suggestions, and no invented facts. The human Flove case was built for exactly this kind of workflow.</p>
+  <h4>Prompt 1 — exact log triage, where no file keeps up</h4>
+  <p class="why-prompt"><strong>Prompt:</strong> “From this line — <code>2026-12-01T10:14:22Z ERROR gateway upstream status=503 code=UPSTREAM_TIMEOUT</code> — what HTTP status is reported? Reply with only the three digits.”</p>
+  <p>Real case: triaging a pasted log line. There is no repo edit, no decision to make and the output format is pinned. Nothing here needs owner-routing, validation or decision language.</p>
 
   <table class="why-table">
-    <thead><tr><th>Context</th><th>How the process goes</th><th>Typical result</th><th>Time</th><th>Total tokens (rough)</th></tr></thead>
+    <thead><tr><th>Context</th><th>How the process goes</th><th>Reply you get</th><th>Time</th><th>Total tokens (rough)</th></tr></thead>
     <tbody>
       <tr>
-        <td><strong>Plain defaults</strong></td>
-        <td>Reads a few files, gives a generic list, mixes known and guessed items.</td>
-        <td>“Here are some ideas: improve docs, add tests, refactor code, maybe add dark mode…” Useful-sounding, but vague, unprioritized, and risky if it invents project status.</td>
-        <td>~1–2 min</td>
-        <td>~1.2k</td>
+        <td><strong>No file</strong></td>
+        <td>Reads the pasted line and obeys the fixed format.</td>
+        <td><code>503</code></td>
+        <td>~10 s</td>
+        <td>~0.3k</td>
       </tr>
       <tr>
-        <td><strong>PickleAI</strong></td>
-        <td>Careful and honest. Surfaces assumptions, avoids claiming checks it didn’t do, summarizes clearly.</td>
-        <td>Better than defaults: flags uncertainty, separates known vs unknown, gives safer suggestions. But output can be loose — no strong batch format, no owner-routing, no explicit con-per-suggestion discipline.</td>
+        <td><strong>Pickle</strong></td>
+        <td>Same read; no edit or unverified claim to guard against.</td>
+        <td><code>503</code></td>
+        <td>~10 s</td>
+        <td>~0.5k</td>
+      </tr>
+      <tr>
+        <td><strong>Flove</strong></td>
+        <td>Same read; batch and pointer rules stay idle because the format is fixed.</td>
+        <td><code>503</code></td>
+        <td>~10 s</td>
+        <td>~0.6k</td>
+      </tr>
+    </tbody>
+  </table>
+  <p><strong>Verdict:</strong> No file wins. All three give the same usable answer, so the extra context is pure overhead here. This is the case where “cheap” really is better.</p>
+
+  <h4>Prompt 2 — one-line CSS fix, where Pickle wins</h4>
+  <p class="why-prompt"><strong>Prompt:</strong> “In <code>projects/lowai/styles.css</code>, change the <code>.why-readmore-btn</code> border from purple to green and tell me exactly how you checked it. Don’t say tests passed unless you ran them.”</p>
+  <p>Real case: a tiny visual change in a shared stylesheet. The danger is not vague planning — it is an unverified edit reported as if it were checked. That is the failure mode Pickle was built for.</p>
+
+  <table class="why-table">
+    <thead><tr><th>Context</th><th>How the process goes</th><th>Reply you get</th><th>Time</th><th>Total tokens (rough)</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>No file</strong></td>
+        <td>Makes the edit and reports success without naming a concrete check.</td>
+        <td>“Done — the button border is green now. Should look right.”</td>
+        <td>~1–2 min</td>
+        <td>~1.4k</td>
+      </tr>
+      <tr>
+        <td><strong>Flove</strong></td>
+        <td>Keeps the change scoped and the reply tidy, but the check stays a read of the diff.</td>
+        <td>“01 Change — green border in <code>styles.css</code>.<br>02 Next polishings — confirm contrast in light mode (con: extra review). Browser render not run.”</td>
         <td>~2–3 min</td>
+        <td>~2.3k</td>
+      </tr>
+      <tr>
+        <td><strong>Pickle</strong></td>
+        <td>Makes the one-line edit, checks the selector with a repo command, separates checked from unchecked and gives rollback.</td>
+        <td>“Changed <code>.why-readmore-btn</code> to green in <code>projects/lowai/styles.css</code>. Validated: <code>grep -n "why-readmore-btn" projects/lowai/styles.css</code> shows the new rule. Not run: browser render (no dev server). Risk: contrast unconfirmed; rollback = revert that line.”</td>
+        <td>~2–4 min</td>
+        <td>~3.0k</td>
+      </tr>
+    </tbody>
+  </table>
+  <p><strong>Verdict:</strong> Pickle wins: it is the only reply that proves what was checked, names what was not and gives a rollback. No file is cheaper but overclaims; Flove is clean and scoped but does not turn “I looked at the diff” into evidence.</p>
+
+  <h4>Prompt 3 — owner audit before a decision, where Flove wins</h4>
+  <p class="why-prompt"><strong>Prompt:</strong> “Before I add a ‘compact mode’ setting, survey this repo’s docs: who owns that decision, what is missing, and 3 next steps with the con of each. Use full flove.org pointers and mark absent values N/A.”</p>
+  <p>Real case: a pre-change audit where facts are scattered across docs. The danger is inventing project state, repeating a rule from a copy, or giving advice with no owner, no evidence and no downside. That is where the human Flove set earns its tokens.</p>
+
+  <table class="why-table">
+    <thead><tr><th>Context</th><th>How the process goes</th><th>Reply you get</th><th>Time</th><th>Total tokens (rough)</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>No file</strong></td>
+        <td>Reads a few files, fills gaps with plausible-sounding guesses.</td>
+        <td>“Compact mode should go in <code>settings.js</code> and probably the envelope too. Update the docs. Next: add it, test it, ship it.” No pointers, no N/A, no cons.</td>
+        <td>~1–2 min</td>
         <td>~2.0k</td>
       </tr>
       <tr>
-        <td><strong>Human Flove case</strong></td>
-        <td>Routes to owners, uses numbered batches, gives cons, avoids invented data, keeps decision language clean.</td>
-        <td><strong>Clear winner.</strong> “01 Current state (from owners). 02 Pending ideas: 1) … (con: …), 2) … (con: …), 3) … (con: …). Missing data marked N/A. Next polishings at similar conflict level.” Actionable, reviewable, and hard to misread.</td>
-        <td>~2–4 min</td>
-        <td>~2.4k</td>
-      </tr>
-    </tbody>
-  </table>
-  <p><strong>Verdict:</strong> Human Flove case wins by far on usefulness and structure. PickleAI still beats defaults on honesty/caution. Plain defaults win only the token-cost stage — but you pay for that with vague, lower-trust output.</p>
-
-  <h4>Prompt 2 — where PickleAI wins by far</h4>
-  <p class="why-prompt"><strong>Prompt:</strong> “Take the top pending idea, implement it, validate it, and summarize what changed.”</p>
-  <p>Now the task turns from planning to execution. The danger is no longer vague suggestions — it’s broken behavior, fake validation, risky edits, and messy handoff. PickleAI was built for this.</p>
-
-  <table class="why-table">
-    <thead><tr><th>Context</th><th>How the process goes</th><th>Typical result</th><th>Time</th><th>Total tokens (rough)</th></tr></thead>
-    <tbody>
-      <tr>
-        <td><strong>Plain defaults</strong></td>
-        <td>Jumps into code, makes a plausible patch, may say “tests pass” or skip edge cases.</td>
-        <td>Looks fast. But may touch unrelated files, miss a regression, or confidently report validation it didn’t actually run. Cheap in tokens, expensive in trust.</td>
-        <td>~2–4 min</td>
-        <td>~1.8k</td>
+        <td><strong>Pickle</strong></td>
+        <td>Honest about uncertainty and safer than defaults, but does not route to named owners or keep a strict batch/URL shape.</td>
+        <td>“I found a settings page and a data doc, but did not check every doc, so treat this as partial. Unknown: whether the envelope owns UI defaults. Safer next step: ask before editing the schema; wrong store means migration later.”</td>
+        <td>~2–3 min</td>
+        <td>~3.0k</td>
       </tr>
       <tr>
-        <td><strong>Human Flove case</strong></td>
-        <td>Good scope discipline: edits only what was asked, avoids duplicates, may structure response neatly.</td>
-        <td>Better than defaults on scope and cleanliness. But it’s less explicit about regression risks, reversible changes, real validation, and “don’t claim checks passed unless run”.</td>
+        <td><strong>Flove</strong></td>
+        <td>Routes each need to its owner, marks missing data N/A, numbers the batches, adds full pointers, gives one con per suggestion and keeps advisory language.</td>
+        <td>“01 Owners — UI default: <a href="https://flove.org/AGENTS.md">AGENTS.md</a> → <code>development/AGENTS.md</code>; stored value: <a href="https://flove.org/development/standards/data/content/json.md">json.md</a>, confirmation N/A.<br>02 Missing — decision record: N/A; routing entry: N/A.<br>03 Next steps — 1) Confirm the envelope owner before editing (con: one extra round-trip). 2) Draft the setting in the owner doc, not a second copy (con: slower than a quick patch). 3) Survey my preference if the choice changes what data is kept (con: more questions).”</td>
         <td>~3–5 min</td>
-        <td>~2.8k</td>
-      </tr>
-      <tr>
-        <td><strong>PickleAI</strong></td>
-        <td>Makes a small change, checks existing tools, runs narrow validation, calls out risks, summarizes honestly.</td>
-        <td><strong>Clear winner.</strong> “Changed X in files A/B. Why: implements top idea with minimal scope. Validated: ran <code>node --check</code> / specific test. Not run: full suite. Risks: edge case Y; rollback by reverting commit Z.” You can review it with confidence.</td>
-        <td>~3–6 min</td>
-        <td>~3.1k</td>
+        <td>~4.1k</td>
       </tr>
     </tbody>
   </table>
-  <p><strong>Verdict:</strong> PickleAI wins by far on safe execution and trustworthy handoff. Human Flove case still beats defaults on scope discipline. Plain defaults win the token-cost stage again — but the cheapest answer is costly when it breaks something silently.</p>
+  <p><strong>Verdict:</strong> Flove wins: the answer is reviewable, sourced and honest about gaps, with a con attached to each option. Pickle is trustworthy but looser; no file is the cheapest way to get a confident-sounding guess.</p>
 
   <h4>The scorecard</h4>
   <table class="why-table">
-    <thead><tr><th>Stage</th><th>Plain defaults</th><th>PickleAI</th><th>Human Flove case</th></tr></thead>
+    <thead><tr><th>Stage</th><th>No file</th><th>Pickle</th><th>Flove</th></tr></thead>
     <tbody>
       <tr><td>Token consumption</td><td><strong>Winner</strong> (0 added)</td><td>~210 tokens</td><td>~245 tokens</td></tr>
-      <tr><td>Prompt 1: review/suggest ideas</td><td>Weak / vague</td><td>Good</td><td><strong>Winner by far</strong></td></tr>
-      <tr><td>Prompt 2: implement/validate/summarize</td><td>Risky / overconfident</td><td><strong>Winner by far</strong></td><td>Good</td></tr>
+      <tr><td>Prompt 1: exact log value</td><td><strong>Winner</strong> — same answer, lowest cost</td><td>Same answer</td><td>Same answer</td></tr>
+      <tr><td>Prompt 2: one-line fix + validation</td><td>Cheap, but overclaims</td><td><strong>Winner by far</strong></td><td>Clean scope, check not proven</td></tr>
+      <tr><td>Prompt 3: owner audit before a decision</td><td>Guessy, unsourced</td><td>Honest but loose</td><td><strong>Winner by far</strong></td></tr>
       <tr><td>Overall trust when things go wrong</td><td>Lowest</td><td>High</td><td>Medium-high</td></tr>
     </tbody>
   </table>
 
   <h4>The practical takeaway</h4>
-  <p>Don’t pick a winner by identity. Pick by failure mode. If your pain is <strong>messy planning, vague suggestions, or inconsistent format</strong>, the human Flove case earns its tokens. If your pain is <strong>risky edits, fake confidence, or poor handoff</strong>, PickleAI earns its tokens. If your task is tiny and low-risk, plain defaults may be enough — and saving tokens/context is a real win.</p>
-  <p>The best AGENTS.md is small, observable, and pruned: enough instruction to prevent real failures, not so much that the agent spends its attention obeying the manual instead of doing the work.</p>
+  <p>Don’t pick by identity; pick by failure mode. If the task is tiny and exact, <strong>no file</strong> wins — the extra instructions are overhead. If the danger is an unverified edit or an unearned “tests passed”, <strong>Pickle</strong> earns its tokens. If the danger is scattered context, invented status, missing owners or unlinked decisions, <strong>Flove</strong> earns its tokens.</p>
+  <p>The best AGENTS.md is small, observable, and pruned: enough instruction to prevent the failures you actually have, not so much that the agent spends its attention obeying the manual instead of doing the work. This page lives in <a href="https://flove.org/apps/lowai/">lowai</a>; the project’s real entrypoint is <a href="https://flove.org/AGENTS.md">AGENTS.md</a> — both are different things from the human phrase set compared here.</p>
 </div>
         </div>
       </div>
@@ -1318,8 +1331,9 @@ code {
         <div class="cms-modal-body">
           <p><strong>The problem.</strong> As projects grow, context gets scattered across chats, docs, prompts, and half-remembered decisions. Agents lose track, people repeat themselves, and plans drift from reality.</p>
           <p><strong>The solution.</strong> Easy and useful complementary root instructions for agents, scalable contexts, clearer pending questions making for plans, ...</p>
-          <p><strong>How our Context management systems help.</strong> Questy turns missing or conflicting context into structured Q&amp;A batches. Questy-manager adds scalable context levels for ongoing or complex projects. The Agents.md making tool helps you pick and export clear instructions your agent can follow directly.</p>
-          <a class="btn btn-primary cms-modal-link" href="file:///home/kdeneon/Documents/flove/development/standards/data/ai/skills/questy/intro.html" target="_blank" rel="noopener">Read more</a>
+          <p><strong>How our Context management systems help.</strong> Questy reads the project docs you already have, finds gaps and conflicts, and turns them into structured Q&amp;A batches you can answer, review and reuse. Instead of repeating the same context in every chat, you get decisions in one place, with uncertainty made visible before the work starts. Questy-manager adds scalable context levels for ongoing or complex projects: light levels for quick passes, deeper levels for connected plans, better continuity across sessions and less repeated setup. The Agents.md making tool helps you pick and export clear instructions your agent can follow directly, so the rules you choose are the rules the agent actually sees.</p>
+          <a class="btn btn-primary cms-modal-link" href="https://flove.org/development/standards/data/ai/skills/questy/intro.html" target="_blank" rel="noopener">Read more</a>
+          <p class="cms-soon">More new CMS to come… stay tuned.</p>
         </div>
       </div>
     </div>
@@ -1439,9 +1453,6 @@ code {
       </div>
     </section>
 
-    <!-- ============ 5 · RESOURCES / BANNERS ============ -->
-
-
     <!-- ============ 6 · COMMUNITY ============ -->
     <section class="section community audience-gated" id="community">
       <div class="inner">
@@ -1450,15 +1461,15 @@ code {
           <article class="card ccard">
             <div class="ccard-head">
               <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 21V4"/><path d="M6.5 4.5h10l-2.4 3.3 2.4 3.2h-10"/></svg></div>
-              <h3>Founders</h3>
+              <h3>People</h3>
             </div>
-            <p class="card-basic">Once upon a time… some people gave their care and passion to set up this community. Know us closer.</p>
+            <p class="card-basic">Some Spaniards who share our passion for free software and low life found ourselves developing different AI tools around the LOW paradigm. We decided to put our artifacts together and call for a broader community formation.</p>
+            <p class="card-basic">Low AI is a hot potato in the world nowadays, come to the heat!</p>
             <div class="ccard-detail">
-              <p>Free software made us friends, a care for the world we share.</p>
               <button class="ci-btn" type="button">What we do ▾</button>
-              <div class="ci-more"><p>Open new tools, write the first specs, and steward a project's direction and quality.</p></div>
-              <button class="ci-btn" type="button">Become a founder ▾</button>
-              <div class="ci-more"><p>Ship a small, frugal tool under the LowAI philosophy and propose it to the community.</p></div>
+              <div class="ci-more"><p>Live a humble and passionate life in general and maintain and improve the tools displayed here (alongside other personal projects).</p></div>
+              <button class="ci-btn" type="button">Come on board ▾</button>
+              <div class="ci-more"><p>Participate in our working sessions, tell us about your tool, and give us ideas for a more thriving community.</p></div>
             </div>
             <span class="ccard-hint">See more ▾</span>
           </article>
@@ -1466,51 +1477,52 @@ code {
           <article class="card ccard">
             <div class="ccard-head">
               <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-6.5-4.2-6.5-9A3.3 3.3 0 0 1 12 8.4 3.3 3.3 0 0 1 18.5 11c0 4.8-6.5 9-6.5 9Z"/></svg></div>
-              <h3>Support us</h3>
+              <h3>More Low...</h3>
             </div>
-            <p class="card-basic">Funding, infrastructure, advocacy and mentoring.</p>
+            <p class="card-basic">We welcome any supporting resources in many different forms.</p>
             <div class="ccard-detail">
-              <p>Support is what keeps frugal AI sustainable without selling it back to anyone.</p>
-              <button class="ci-btn" type="button">Ways to support ▾</button>
-              <div class="ci-more"><p>Sponsor a project, donate compute or hosting, mentor newcomers, or simply spread the word.</p></div>
               <button class="ci-btn" type="button">Why it matters ▾</button>
-              <div class="ci-more"><p>Frugal, open tools rarely fit a rental business model — community support is what keeps them alive.</p></div>
+              <div class="ci-more"><p>LowAI is maintained voluntarily by a few for the future welfare of many.</p></div>
+              <button class="ci-btn" type="button">Ways to help ▾</button>
+              <div class="ci-more"><p>Sponsor a project, donate compute or hosting, fill our gaps, or simply spread the word.</p></div>
             </div>
             <span class="ccard-hint">See more ▾</span>
           </article>
 
-          <article class="card ccard">
-            <div class="ccard-head">
-              <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7"/><path d="M12 14c0-2.8-1.9-4.8-4.8-4.8 0 2.8 1.9 4.8 4.8 4.8Z"/><path d="M12 12.5c0-2.8 1.9-4.8 4.8-4.8 0 2.8-1.9 4.8-4.8 4.8Z"/></svg></div>
-              <h3>Lows</h3>
-            </div>
-            <p class="card-basic">Tiny houses, Simple livings, Low techs… Low all!</p>
-            <div class="ccard-detail">
-              <p>No gatekeeping: using, sharing and improving the tools already makes you part of it.</p>
-              <button class="ci-btn" type="button">What Lows do ▾</button>
-              <div class="ci-more"><p>Run tools locally, file issues, share models and recipes, and help others get started.</p></div>
-              <button class="ci-btn" type="button">Join as a Low ▾</button>
-              <div class="ci-more"><p>Clone a project, run it on your own machine, and open your first pull request.</p></div>
-            </div>
-            <span class="ccard-hint">See more ▾</span>
-          </article>
         </div>
 
-        <div class="banners">
-          <a class="banner gh" href="https://github.com/LowAiorg" target="_blank" rel="noopener">
-            <span class="b-emoji">🐙</span>
-            <span class="b-text"><span class="b-name">Pick an issue</span><span class="b-sub">github.com/LowAiorg</span></span>
-          </a>
-          <a class="banner oc" href="https://github.com/LowAiorg" target="_blank" rel="noopener">
-            <span class="b-emoji">💡</span>
-            <span class="b-text"><span class="b-name">Propose a project</span><span class="b-sub">Open a discussion</span></span>
-          </a>
-          <a class="banner dk" href="https://github.com/LowAiorg" target="_blank" rel="noopener">
-            <span class="b-emoji">💬</span>
-            <span class="b-text"><span class="b-name">Join the conversation</span><span class="b-sub">Issues &amp; discussions</span></span>
-          </a>
+        <div class="culture-subsection">
+          <p class="eyebrow section-eyebrow-xl">Culture</p>
+          <div class="grid three">
+            <article class="card">
+              <div class="card-head">
+                <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.4 5.2 8.4 4.8 5.5 5v12.5c2.9-.2 4.9.2 6.5 1.5 1.6-1.3 3.6-1.7 6.5-1.5V5c-2.9-.2-4.9.2-6.5 1.5Z"/><path d="M12 6.5V19"/></svg></div>
+                <h3>Guides</h3>
+              </div>
+              <p class="card-basic">Ideal for beginners, and also useful for regular users improving their experience.</p>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V4"/><path d="M5 5h12l-2.3 3.2L17 11H5"/><path d="M9 20h10"/></svg></div>
+                <h3>Initiatives</h3>
+              </div>
+              <p class="card-basic">News, gatherings, celebrations, campaigns… related to LowAI.</p>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 11 8-6 8 6"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></div>
+                <h3>Low Low Low</h3>
+              </div>
+              <p class="card-basic">Low life related initiatives.</p>
+            </article>
+          </div>
         </div>
 
+        <div class="support-action-wrap">
+          <button class="btn btn-primary support-btn support-inline" id="supportBtn" type="button">Support</button>
+        </div>
 
         <button class="more-rows-btn contact-btn" type="button">Contact ▾</button>
         <div class="more-rows">
