@@ -31,8 +31,12 @@ a:hover { text-decoration: underline; }
   position: sticky; top: 0; z-index: 10;
 }
 .topbar .inner { display: flex; align-items: center; justify-content: space-between; height: 60px; }
-.brand { font-weight: 800; letter-spacing: -.02em; }
+.brand { display: inline-flex; align-items: center; gap: .5rem; font-weight: 800; letter-spacing: -.02em; }
 .brand b { color: var(--accent); }
+.brand-mark {
+  width: 32px; height: 32px; border-radius: 9px; object-fit: cover;
+  border: 1px solid var(--border); background: var(--bg); flex: 0 0 auto;
+}
 .back { font-size: .9rem; color: var(--text-muted); }
 
 .hero { text-align: center; padding: 3.5rem 0 2rem; }

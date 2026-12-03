@@ -47,9 +47,16 @@ code {
   display: flex; align-items: center; justify-content: space-between; height: 60px;
 }
 .lo-logo {
+  display: inline-flex; align-items: center; gap: .55rem;
   font-size: 1.25rem; font-weight: 800;
+}
+.lo-logo span {
   background: linear-gradient(135deg, var(--accent), var(--green));
   -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.lo-logo-img {
+  width: 40px; height: 40px; border-radius: 11px; object-fit: cover;
+  border: 1px solid var(--border); background: var(--bg); flex: 0 0 auto;
 }
 .lo-logo:hover { text-decoration: none; }
 .lo-nav { display: flex; gap: 1.4rem; flex-wrap: wrap; }
@@ -58,6 +65,7 @@ code {
 @media (max-width: 680px) {
   .lo-header .inner { height: auto; padding: .6rem 1.5rem; flex-direction: column; gap: .5rem; }
   .lo-nav { gap: 1rem; justify-content: center; }
+  .why-grid { padding-top: 9rem; }
 }
 
 /* ---------- Philosophy intro (splash) ---------- */
@@ -555,6 +563,11 @@ code {
 .footer { border-top: 1px solid var(--border); padding: 3rem 0 2rem; background: var(--surface); }
 .fgrid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 2rem; }
 @media (max-width: 640px) { .fgrid { grid-template-columns: 1fr; gap: 2rem; } }
+.brand-lockup { display: inline-flex; align-items: center; gap: .55rem; }
+.brand-mark {
+  width: 38px; height: 38px; border-radius: 10px; object-fit: cover;
+  border: 1px solid var(--border); background: var(--bg); flex: 0 0 auto;
+}
 .brand-name {
   font-size: 1.25rem; font-weight: 800;
   background: linear-gradient(135deg, var(--accent), var(--green));

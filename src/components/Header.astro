@@ -3,7 +3,10 @@ const { active = '' } = Astro.props;
 ---
 <header class="lo-header">
   <div class="inner">
-    <a href="/" class="lo-logo">LowAI</a>
+    <a href="/" class="lo-logo" aria-label="LowAI">
+      <img src="/logo.png" alt="" class="lo-logo-img" width="40" height="40">
+      <span>LowAI</span>
+    </a>
     <nav class="lo-nav">
       <a href="/#why" aria-current={active === 'intro' ? 'page' : undefined}>Intro</a>
       <a href="/#atenia" aria-current={active === 'tools' ? 'page' : undefined}>Tools</a>
