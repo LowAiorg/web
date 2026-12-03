@@ -1,6 +1,6 @@
 # lowAI docs
 
-**Local, free and frugal AI.** AI saves us effort; we save AI effort.
+**Initiative for a local, private and more human AI.** Local, free and frugal by default. AI saves us effort; we save AI effort.
 
 *La IA nos ahorra esfuerzo. Nosotros ahorramos esfuerzo a la IA.*
 

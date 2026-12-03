@@ -8,8 +8,8 @@ enableRobotsTXT = true
 enableEmoji = true
 
 [params]
-  description = "Notes from lowAI — local, free and frugal AI."
-  tagline = "less cloud · more local"
+  description = "Notes from lowAI — a local, private and more human AI. Local, free and frugal by default."
+  tagline = "a local, private and more human AI"
 
 [taxonomies]
   category = "categories"

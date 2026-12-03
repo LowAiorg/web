@@ -1,6 +1,6 @@
 # lowAI docs
 
-The docsify wiki served at **https://lowai.org/docs/**.
+The docsify wiki served at **https://lowai.org/docs/** — a local, private and more human AI.
 
 - **Homepage:** `wiki.md` (the standard docsify file; no sidebar).
 - **No build step.** Add a `.md` file to this folder and link it from `wiki.md`.
