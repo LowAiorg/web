@@ -1,0 +1,137 @@
+<!-- ============ 1b · WELCOME ARTICLE (toggled from Welcome) ============ -->
+    <section class="welcome-article" id="welcome-article">
+      <div class="inner">
+        <button class="wa-hide top" type="button">Hide section ↑</button>
+
+        <div class="wa-top">
+          <div class="wa-top-left">
+            <p class="eyebrow align-left">The case for LowAI</p>
+            <h2 class="h2 align-left">Less AI, more for everyone.</h2>
+            <div class="wa-lead">
+              <p>
+                Artificial intelligence is fast becoming the core infrastructure of how we work, learn and
+                decide — and it is being built in a shape that concentrates power, cost and control in
+                remarkably few hands. A handful of firms own the frontier models, the data centres that run
+                them, and the terms on which everyone else may use them. Every question is metered, logged,
+                and routed through machines you will never see or govern.
+              </p>
+              <p>
+                None of this is a law of nature. It is a design choice — and design choices can be remade.
+                LowAI is the wager that intelligence can run on hardware people already own, on open models
+                anyone can inspect, with data that never leaves the device. Not merely because that is
+                cheaper — though it is — but because privacy, autonomy and sustainability should be the
+                floor a technology stands on, not a premium tier sold back to us.
+              </p>
+              <p class="muted2">
+                The argument is structural, economic and ecological at once. Below: the flags worth raising,
+                the numbers worth seeing, and the openings worth taking.
+              </p>
+            </div>
+          </div>
+
+          <div class="wa-top-right">
+            <div class="photo-slider" id="photo-slider">
+              <div class="photo-stage">
+                <div class="photo is-active photo-tiny">🏡<span>Tiny-house living</span></div>
+                <div class="photo photo-own">💻<span>Runs on what you own</span></div>
+                <div class="photo photo-consumption">🌿<span>Low consumption</span></div>
+                <div class="photo photo-repair">🛠️<span>Repairable &amp; yours</span></div>
+              </div>
+              <div class="photo-dots" id="photo-dots"></div>
+            </div>
+          </div>
+        </div>
+
+        <h3>Structural flags</h3>
+        <div class="flags">
+          <div class="flag"><b>🚩 Concentration of power</b><span>A few companies set the models, the compute and the price of access for everyone else.</span></div>
+          <div class="flag"><b>🚩 Rented, never owned</b><span>Terms, prices and availability can change overnight on tools you don't control.</span></div>
+          <div class="flag"><b>🚩 Metered surveillance</b><span>Pay-per-token means every prompt becomes a data point about you, stored elsewhere.</span></div>
+          <div class="flag"><b>🚩 Ecological footprint</b><span>The race for ever-larger models scales energy and water use to industrial levels.</span></div>
+          <div class="flag"><b>🚩 Designed-in exclusion</b><span>Budgets, connectivity and permissions gate who gets to use AI at all.</span></div>
+        </div>
+        <p class="wa-answer">
+          LowAI's reply is deliberately modest: keep the model small enough to understand, local enough
+          to own, and open enough to audit. <strong>Frugal AI is not a downgrade — it is AI that answers to you.</strong>
+        </p>
+
+        <h3>Cloud vs Local, by design</h3>
+        <div class="cmp-set">
+          <div class="cmp">
+            <div class="cmp-label">Data that leaves your device</div>
+            <div class="cmp-bar"><span>Cloud</span><div class="bar"><div class="bar-fill warn w-100"></div></div><b>100%</b></div>
+            <div class="cmp-bar"><span>Local</span><div class="bar"><div class="bar-fill w-2"></div></div><b>0%</b></div>
+          </div>
+          <div class="cmp">
+            <div class="cmp-label">Works fully offline</div>
+            <div class="cmp-bar"><span>Cloud</span><div class="bar"><div class="bar-fill warn w-2"></div></div><b>0%</b></div>
+            <div class="cmp-bar"><span>Local</span><div class="bar"><div class="bar-fill w-100"></div></div><b>100%</b></div>
+          </div>
+          <div class="cmp">
+            <div class="cmp-label">You can audit the model &amp; code</div>
+            <div class="cmp-bar"><span>Cloud</span><div class="bar"><div class="bar-fill warn w-10"></div></div><b>~10%</b></div>
+            <div class="cmp-bar"><span>Local</span><div class="bar"><div class="bar-fill w-100"></div></div><b>100%</b></div>
+          </div>
+          <div class="cmp">
+            <div class="cmp-label">Recurring cost to keep using it</div>
+            <div class="cmp-bar"><span>Cloud</span><div class="bar"><div class="bar-fill warn w-95"></div></div><b>High</b></div>
+            <div class="cmp-bar"><span>Local</span><div class="bar"><div class="bar-fill w-6"></div></div><b>~0</b></div>
+          </div>
+        </div>
+
+        <h3>Indicative figures</h3>
+        <div class="stat-cards">
+          <div class="stat-card"><div class="big">≈1–2%</div><span>of the world's electricity used by data centres today — and climbing.</span></div>
+          <div class="stat-card"><div class="big">$10s&nbsp;M</div><span>to train a single frontier model.</span></div>
+          <div class="stat-card"><div class="big">0</div><span>tokens, dollars or data leaving your machine with LowAI.</span></div>
+        </div>
+        <p class="stats-note">Figures are indicative, drawn from widely reported ranges; LowAI's are by design.</p>
+
+        <h3>Try it yourself</h3>
+        <div class="sliders">
+          <div class="slider-row">
+            <label for="sl-queries">If you ask an AI <span id="q-val">30</span> questions a day…</label>
+            <input type="range" id="sl-queries" min="1" max="300" value="30">
+            <p class="slider-out" id="out-queries"></p>
+          </div>
+          <div class="slider-row">
+            <label for="sl-ram">…and your computer already has <span id="ram-val">8 GB</span> of RAM</label>
+            <input type="range" id="sl-ram" min="2" max="32" value="8" step="1">
+            <p class="slider-out" id="out-ram"></p>
+          </div>
+        </div>
+
+        <details class="wa-details">
+          <summary>How AI development got here</summary>
+          <p>
+            For a decade, progress in AI has been read as a single dial: scale. More parameters, more
+            data, more compute — and, reliably, more capability. That scaling story produced genuine
+            breakthroughs, but it also concentrated the field around whoever could afford the largest
+            clusters. The result is an ecosystem optimised for centralisation: capability lives in the
+            cloud, value accrues to platform owners, and users become a source of data and revenue
+            rather than people to be served. Smaller, efficient, local models were always possible —
+            quantisation, distillation and better architectures keep widening what a laptop can do — but
+            they were under-funded precisely because they don't fit the rental business model. LowAI
+            treats that neglected branch as the main road.
+          </p>
+        </details>
+
+        <details class="wa-details">
+          <summary>The opportunity: a better world through LowAI</summary>
+          <p>
+            A frugal, local, open approach is not only a defence — it is an opening. Intelligence that
+            runs offline reaches the places connectivity doesn't. AI you can audit is AI you can trust
+            in medicine, law and education. Models you own can be tuned to a person, a village, a
+            language or a craft without surrendering the data that makes them useful. Energy spent once,
+            locally, beats energy spent endlessly in a distant data centre. And a community building in
+            the open compounds: every efficient model, every shared recipe, every reproducible tool
+            lowers the floor for the next person. The goal is not a smaller AI for its own sake, but a
+            wider one — owned by many, understood by its users, and gentle on the world it runs in.
+          </p>
+        </details>
+
+        <button class="wa-hide bottom" type="button">Hide section ↑</button>
+      </div>
+    </section>
+
+    

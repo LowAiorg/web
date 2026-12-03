@@ -1,0 +1,78 @@
+<!-- ============ 6 · MORE CONTEXT EASES RESEARCH ============ -->
+    <section class="section audience-gated" id="more-low">
+      <div class="inner">
+        <p class="eyebrow section-eyebrow-xl">Context management systems</p>
+        <div class="cms-legend">
+          <p class="cms-legend-text">Easy and useful complementary root instructions for agents, scalable contexts, clearer pending questions making for plans, ...</p>
+          <button class="btn-mini cms-readmore" type="button" id="cmsReadMore">Read More</button>
+        </div>
+        <div class="grid two">
+          <article class="card" id="agents-addons">
+            <h3>Agents.md addons</h3>
+            <p class="card-tagline">Pick phrases to add to your agent context</p>
+            <div class="profile-chips" id="profileChips">
+              <button class="phrase-chip profile-chip" type="button" data-profile="plan">Plan &amp; Review</button>
+              <button class="phrase-chip profile-chip" type="button" data-profile="code">Code &amp; Fix</button>
+              <button class="phrase-chip profile-chip" type="button" data-profile="docs">Docs &amp; Data</button>
+              <button class="phrase-chip profile-chip" type="button" data-profile="safe">Safe Refactor</button>
+              <button class="phrase-chip profile-chip" type="button" data-profile="explore">Explore Fast</button>
+              <button class="phrase-chip profile-chip chip-flove" type="button" data-profile="flove">Flove</button>
+            </div>
+            <div class="decision-profile" id="decisionProfileWrap" hidden>
+              <label class="decision-profile-label">
+                <input type="checkbox" id="decisionProfile">
+                <span>Decisions profile</span>
+              </label>
+              <p class="decision-profile-explain" id="decisionProfileExplain" hidden>When included, asks your agent to survey how you handle uncertainty so its recommendations match your style.</p>
+            </div>
+            <p class="profile-desc" id="profileDesc"></p>
+            <div class="phrase-list" id="phraseList"></div>
+            <div class="phrase-actions">
+              <button class="btn-mini" type="button" id="phrasesMore">See more</button>
+              <button class="btn-mini hidden" type="button" id="phrasesReset">Reset</button>
+              <a class="btn-mini hidden" id="phrasesManager" href="https://flove.org/development/standards/data/ai/skills/questy-manager/SKILL.md#questy-manager" target="_blank" rel="noopener">See more</a>
+            </div>
+            <div class="copy-row">
+              <button class="btn btn-primary" type="button" id="copyPromptBtn">Copy prompt</button>
+            </div>
+            <div class="copy-output" id="copyOutput" hidden>
+              <p class="copy-output-label">I copied this text below. I can edit it before copying again:</p>
+              <textarea class="copy-output-text" id="copyOutputText" rows="10" spellcheck="false"></textarea>
+            </div>
+            <p class="copy-status" id="copyStatus" aria-live="polite"></p>
+            <div class="vs-readmore-wrap"><button type="button" class="btn-mini why-readmore-btn" id="whyPickleAI">Read more</button></div>
+          </article>
+          <article class="card" id="cms-skills">
+            <h3>Skills</h3>
+            <p class="card-tagline">Planning and context helpers</p>
+
+            <div class="cms-item" data-cms="questy">
+              <button class="cms-item-head" type="button" aria-expanded="false">
+                <span class="cms-item-title">
+                  <svg class="questy-mark" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+                    <defs><linearGradient id="qg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4d4d"/><stop offset=".2" stop-color="#ff9a3a"/><stop offset=".4" stop-color="#ffc41f"/><stop offset=".6" stop-color="#3fb950"/><stop offset=".8" stop-color="#3aa0ff"/><stop offset="1" stop-color="#b06bff"/></linearGradient></defs>
+                    <polygon points="60,8 102,30 102,74 60,96 18,74 18,30" fill="none" stroke="url(#qg1)" stroke-width="5"/>
+                    <text x="60" y="66" text-anchor="middle" font-family="Georgia,serif" font-size="44" font-weight="700" fill="url(#qg1)">?</text>
+                  </svg>
+                  <span>Questy</span>
+                </span>
+              </button>
+              <p class="cms-intro">Rich survey maker ideal for polishing new and final stages of plans.</p>
+              <div class="cms-item-body">
+                <p class="cms-more">Questy reads your project docs, detects gaps and conflicts, and turns them into structured Q&amp;A batches. It helps you move from vague intent to actionable, reviewable decisions before implementation.</p>
+                <div class="cms-chapter">
+                  <h4 class="cms-chapter-title">Questy-manager</h4>
+                  <p class="cms-intro">Context addons ideal for regular use of Questy and for big or very connected projects.</p>
+                  <p class="cms-more">Questy-manager lets you pick context-management addon levels so Questy can scale with project complexity: more structure, better continuity, and less repeated setup across sessions.</p>
+                </div>
+                <div class="questy-home-wrap"><a class="btn-mini cms-home" href="https://flove.org/development/standards/data/ai/skills/questy/index.html" target="_blank" rel="noopener">Home</a><a class="btn-mini cms-home" href="https://flove.org/development/standards/data/ai/skills/questy/intro.html" target="_blank" rel="noopener">Intro Tour</a></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+
+    

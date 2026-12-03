@@ -1,0 +1,20 @@
+---
+const { active = '' } = Astro.props;
+---
+<header class="lo-header">
+  <div class="inner">
+    <a href="/" class="lo-logo">LowAI</a>
+    <nav class="lo-nav">
+      <a href="/#why" aria-current={active === 'intro' ? 'page' : undefined}>Intro</a>
+      <a href="/#atenia" aria-current={active === 'tools' ? 'page' : undefined}>Tools</a>
+      <a href="/ihengine.html" aria-current={active === 'engine' ? 'page' : undefined}>Engine</a>
+      <a href="/#community" aria-current={active === 'community' ? 'page' : undefined}>Community</a>
+      <a href="https://github.com/LowAiorg" target="_blank" rel="noopener">GitHub</a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="en" class="is-active" aria-pressed="true">EN</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="Toggle light/dark theme">◐</button>
+    </nav>
+  </div>
+</header>

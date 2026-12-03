@@ -1,10 +1,35 @@
 # LowAI · web
 
 Public site for **LowAI** + a serverless, privacy-first **supporters** system.
+The site is built with **Astro** (static output) and published at `lowai.org`.
 
 ## Pages
-- `lowai.html` — the manifesto / landing.
-- `Supports.html` — the public supporters list, stats, and self-service sign / remove.
+- `src/pages/index.astro` → `index.html` — the manifesto / landing, with the Atenia tools, the ihengine announcement, context-management helpers and the community.
+- `src/pages/ihengine.astro` → `ihengine.html` — the landing for our own C++17 / OpenCL inference engine.
+- `src/pages/Supports.astro` → `Supports.html` — the public supporters list, stats, and self-service sign / remove.
+
+## Development
+
+```bash
+npm install
+npm run dev       # local dev server
+npm run build     # static build into dist/
+npm run publish   # build + copy the generated pages/assets to the repo root
+```
+
+GitHub Pages serves the generated files at the repository root (`index.html`,
+`ihengine.html`, `Supports.html`, `_astro/`). `npm run publish` updates those
+files; the Astro source stays in `src/`. `supporters.json` and `stats.json` are
+owned by the GitHub Action and are never overwritten by the publish step.
+
+The UI is bilingual (English / Spanish). It follows the browser language on the
+first visit, remembers an explicit `EN` / `ES` choice, and can be forced with
+`?lang=es` / `?lang=en`. Translations live in `src/scripts/i18n-data.js`; the
+runtime walker is `src/scripts/i18n.js`.
+
+The pages use scroll-driven phrase reveals and parallax layers
+(`src/scripts/parallax.js`, `src/styles/parallax.css`). Everything degrades
+gracefully when JavaScript or motion is disabled.
 
 ## How "I support it" works (no server we maintain)
 

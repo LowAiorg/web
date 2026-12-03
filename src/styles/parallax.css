@@ -1,0 +1,94 @@
+/* ------------------------------------------------------------------
+   LowAI scroll motion: phrase reveals + parallax layers
+   Only active once JS adds .parallax-ready, so content never hides
+   when scripts are unavailable.
+   ------------------------------------------------------------------ */
+
+html.parallax-ready [data-phrase]:not(.card) {
+  opacity: 0;
+  transform: translate3d(0, 34px, 0);
+  translate: 0 var(--py, 0px);
+  transition:
+    opacity .85s cubic-bezier(.2, .7, .2, 1),
+    transform .85s cubic-bezier(.2, .7, .2, 1);
+  transition-delay: var(--delay, 0ms);
+  will-change: opacity, transform, translate;
+}
+html.parallax-ready [data-phrase].is-in:not(.card) {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+html.parallax-ready .card[data-phrase] {
+  opacity: 0;
+  transition: opacity .8s ease, border-color .2s, transform .2s;
+  transition-delay: var(--delay, 0ms);
+}
+html.parallax-ready .card[data-phrase].is-in {
+  opacity: 1;
+}
+
+html.parallax-ready .card[data-parallax] {
+  translate: 0 var(--py, 0px);
+  transition: border-color .2s, transform .2s, opacity .8s ease;
+  will-change: translate;
+}
+
+/* Soft moving fields behind the hero and the engine landing */
+.parallax-orbs {
+  position: absolute;
+  inset: -12% -6%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.orb {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  filter: blur(52px);
+  opacity: .3;
+  will-change: transform;
+}
+.orb-1 {
+  width: 420px; height: 420px; top: -6%; left: -8%;
+  background: radial-gradient(circle at 40% 40%, #6c5ce7, transparent 68%);
+}
+.orb-2 {
+  width: 360px; height: 360px; top: 28%; right: -6%;
+  background: radial-gradient(circle at 50% 50%, #00bcd4, transparent 68%);
+  opacity: .22;
+}
+.orb-3 {
+  width: 300px; height: 300px; bottom: -12%; left: 28%;
+  background: radial-gradient(circle at 50% 50%, #00e676, transparent 68%);
+  opacity: .18;
+}
+.why,
+.engine-hero {
+  position: relative;
+  overflow: hidden;
+}
+.why .inner,
+.engine-hero .inner {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.parallax-ready [data-phrase],
+  html.parallax-ready [data-phrase].is-in,
+  html.parallax-ready .card[data-phrase],
+  html.parallax-ready .card[data-phrase].is-in {
+    opacity: 1 !important;
+    transform: none !important;
+    translate: none !important;
+    transition: none !important;
+  }
+  html.parallax-ready .card[data-parallax],
+  html.parallax-ready .card[data-parallax]:hover {
+    transform: none !important;
+    translate: none !important;
+  }
+  .orb { display: none; }
+}

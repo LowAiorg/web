@@ -1,0 +1,159 @@
+<div class="support-panel" id="whyPickleFull" aria-hidden="true" inert>
+      <div class="support-panel-inner cms-modal-inner why-full-modal">
+        <div class="sp-head">
+          <span class="sp-title">Big Pickle vs. the human’s Flove case</span>
+          <div class="why-full-actions">
+            <button class="sp-close why-full-back" type="button" id="whyPickleFullBack" aria-label="Back">← Back</button>
+            <button class="sp-close" type="button" id="whyPickleFullClose" aria-label="Close">✕</button>
+          </div>
+        </div>
+        <div class="cms-modal-body why-full-body">
+          <div class="why-full-article">
+  <p class="why-full-kicker">A practical comparison</p>
+  <h3>Three prompts, three ways: no file, Pickle, Flove</h3>
+  <p><em>Written by Big Pickle (OpenCode). “No file” means plain defaults; “Pickle” is Big Pickle’s operating-habit set; “Flove” is <strong>a human’s competing phrase set</strong> — not the Flove project or its rules, though the sample replies point to real flove.org docs when they need evidence. Numbers are rough estimates for illustration, not billing-grade measurements.</em></p>
+
+  <p>Every line in an AGENTS.md can help — and also costs tokens, attention and speed. The useful question is not “which set sounds smarter?” It’s: <strong>on which real prompt does a set change the answer, and is that change worth the tokens?</strong></p>
+
+  <h4>The three context ways</h4>
+  <table class="why-table">
+    <thead><tr><th>Context</th><th>What it is</th><th>Added instruction cost</th><th>15-turn exposure (rough)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>No file</strong></td><td>No AGENTS.md add-on. Just the agent’s normal behavior.</td><td><strong>0 tokens</strong></td><td><strong>0</strong> — winner on token consumption</td></tr>
+      <tr><td><strong>Pickle</strong></td><td>12 operating habits by Big Pickle: safety, validation, risk, handoff.</td><td><strong>~210 tokens</strong></td><td>~3.2k token-equivalent exposure</td></tr>
+      <tr><td><strong>Flove</strong></td><td>12 phrases by a human: scope, data hygiene, format, decision posture.</td><td><strong>~245 tokens</strong></td><td>~3.7k token-equivalent exposure</td></tr>
+    </tbody>
+  </table>
+
+  <h4>Prompt 1 — exact log triage, where no file keeps up</h4>
+  <p class="why-prompt"><strong>Prompt:</strong> “From this line — <code>2026-12-01T10:14:22Z ERROR gateway upstream status=503 code=UPSTREAM_TIMEOUT</code> — what HTTP status is reported? Reply with only the three digits.”</p>
+  <p>Real case: triaging a pasted log line. There is no repo edit, no decision to make and the output format is pinned. Nothing here needs owner-routing, validation or decision language.</p>
+
+  <table class="why-table">
+    <thead><tr><th>Context</th><th>How the process goes</th><th>Reply you get</th><th>Time</th><th>Total tokens (rough)</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>No file</strong></td>
+        <td>Reads the pasted line and obeys the fixed format.</td>
+        <td><code>503</code></td>
+        <td>~10 s</td>
+        <td>~0.3k</td>
+      </tr>
+      <tr>
+        <td><strong>Pickle</strong></td>
+        <td>Same read; no edit or unverified claim to guard against.</td>
+        <td><code>503</code></td>
+        <td>~10 s</td>
+        <td>~0.5k</td>
+      </tr>
+      <tr>
+        <td><strong>Flove</strong></td>
+        <td>Same read; batch and pointer rules stay idle because the format is fixed.</td>
+        <td><code>503</code></td>
+        <td>~10 s</td>
+        <td>~0.6k</td>
+      </tr>
+    </tbody>
+  </table>
+  <p><strong>Verdict:</strong> No file wins. All three give the same usable answer, so the extra context is pure overhead here. This is the case where “cheap” really is better.</p>
+
+  <h4>Prompt 2 — one-line CSS fix, where Pickle wins</h4>
+  <p class="why-prompt"><strong>Prompt:</strong> “In <code>projects/lowai/styles.css</code>, change the <code>.why-readmore-btn</code> border from purple to green and tell me exactly how you checked it. Don’t say tests passed unless you ran them.”</p>
+  <p>Real case: a tiny visual change in a shared stylesheet. The danger is not vague planning — it is an unverified edit reported as if it were checked. That is the failure mode Pickle was built for.</p>
+
+  <table class="why-table">
+    <thead><tr><th>Context</th><th>How the process goes</th><th>Reply you get</th><th>Time</th><th>Total tokens (rough)</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>No file</strong></td>
+        <td>Makes the edit and reports success without naming a concrete check.</td>
+        <td>“Done — the button border is green now. Should look right.”</td>
+        <td>~1–2 min</td>
+        <td>~1.4k</td>
+      </tr>
+      <tr>
+        <td><strong>Flove</strong></td>
+        <td>Keeps the change scoped and the reply tidy, but the check stays a read of the diff.</td>
+        <td>“01 Change — green border in <code>styles.css</code>.<br>02 Next polishings — confirm contrast in light mode (con: extra review). Browser render not run.”</td>
+        <td>~2–3 min</td>
+        <td>~2.3k</td>
+      </tr>
+      <tr>
+        <td><strong>Pickle</strong></td>
+        <td>Makes the one-line edit, checks the selector with a repo command, separates checked from unchecked and gives rollback.</td>
+        <td>“Changed <code>.why-readmore-btn</code> to green in <code>projects/lowai/styles.css</code>. Validated: <code>grep -n "why-readmore-btn" projects/lowai/styles.css</code> shows the new rule. Not run: browser render (no dev server). Risk: contrast unconfirmed; rollback = revert that line.”</td>
+        <td>~2–4 min</td>
+        <td>~3.0k</td>
+      </tr>
+    </tbody>
+  </table>
+  <p><strong>Verdict:</strong> Pickle wins: it is the only reply that proves what was checked, names what was not and gives a rollback. No file is cheaper but overclaims; Flove is clean and scoped but does not turn “I looked at the diff” into evidence.</p>
+
+  <h4>Prompt 3 — owner audit before a decision, where Flove wins</h4>
+  <p class="why-prompt"><strong>Prompt:</strong> “Before I add a ‘compact mode’ setting, survey this repo’s docs: who owns that decision, what is missing, and 3 next steps with the con of each. Use full flove.org pointers and mark absent values N/A.”</p>
+  <p>Real case: a pre-change audit where facts are scattered across docs. The danger is inventing project state, repeating a rule from a copy, or giving advice with no owner, no evidence and no downside. That is where the human Flove set earns its tokens.</p>
+
+  <table class="why-table">
+    <thead><tr><th>Context</th><th>How the process goes</th><th>Reply you get</th><th>Time</th><th>Total tokens (rough)</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>No file</strong></td>
+        <td>Reads a few files, fills gaps with plausible-sounding guesses.</td>
+        <td>“Compact mode should go in <code>settings.js</code> and probably the envelope too. Update the docs. Next: add it, test it, ship it.” No pointers, no N/A, no cons.</td>
+        <td>~1–2 min</td>
+        <td>~2.0k</td>
+      </tr>
+      <tr>
+        <td><strong>Pickle</strong></td>
+        <td>Honest about uncertainty and safer than defaults, but does not route to named owners or keep a strict batch/URL shape.</td>
+        <td>“I found a settings page and a data doc, but did not check every doc, so treat this as partial. Unknown: whether the envelope owns UI defaults. Safer next step: ask before editing the schema; wrong store means migration later.”</td>
+        <td>~2–3 min</td>
+        <td>~3.0k</td>
+      </tr>
+      <tr>
+        <td><strong>Flove</strong></td>
+        <td>Routes each need to its owner, marks missing data N/A, numbers the batches, adds full pointers, gives one con per suggestion and keeps advisory language.</td>
+        <td>“01 Owners — UI default: <a href="https://flove.org/AGENTS.md">AGENTS.md</a> → <code>development/AGENTS.md</code>; stored value: <a href="https://flove.org/development/standards/data/content/json.md">json.md</a>, confirmation N/A.<br>02 Missing — decision record: N/A; routing entry: N/A.<br>03 Next steps — 1) Confirm the envelope owner before editing (con: one extra round-trip). 2) Draft the setting in the owner doc, not a second copy (con: slower than a quick patch). 3) Survey my preference if the choice changes what data is kept (con: more questions).”</td>
+        <td>~3–5 min</td>
+        <td>~4.1k</td>
+      </tr>
+    </tbody>
+  </table>
+  <p><strong>Verdict:</strong> Flove wins: the answer is reviewable, sourced and honest about gaps, with a con attached to each option. Pickle is trustworthy but looser; no file is the cheapest way to get a confident-sounding guess.</p>
+
+  <h4>The scorecard</h4>
+  <table class="why-table">
+    <thead><tr><th>Stage</th><th>No file</th><th>Pickle</th><th>Flove</th></tr></thead>
+    <tbody>
+      <tr><td>Token consumption</td><td><strong>Winner</strong> (0 added)</td><td>~210 tokens</td><td>~245 tokens</td></tr>
+      <tr><td>Prompt 1: exact log value</td><td><strong>Winner</strong> — same answer, lowest cost</td><td>Same answer</td><td>Same answer</td></tr>
+      <tr><td>Prompt 2: one-line fix + validation</td><td>Cheap, but overclaims</td><td><strong>Winner by far</strong></td><td>Clean scope, check not proven</td></tr>
+      <tr><td>Prompt 3: owner audit before a decision</td><td>Guessy, unsourced</td><td>Honest but loose</td><td><strong>Winner by far</strong></td></tr>
+      <tr><td>Overall trust when things go wrong</td><td>Lowest</td><td>High</td><td>Medium-high</td></tr>
+    </tbody>
+  </table>
+
+  <h4>The practical takeaway</h4>
+  <p>Don’t pick by identity; pick by failure mode. If the task is tiny and exact, <strong>no file</strong> wins — the extra instructions are overhead. If the danger is an unverified edit or an unearned “tests passed”, <strong>Pickle</strong> earns its tokens. If the danger is scattered context, invented status, missing owners or unlinked decisions, <strong>Flove</strong> earns its tokens.</p>
+  <p>The best AGENTS.md is small, observable, and pruned: enough instruction to prevent the failures you actually have, not so much that the agent spends its attention obeying the manual instead of doing the work. This page lives in <a href="https://flove.org/apps/lowai/">lowai</a>; the project’s real entrypoint is <a href="https://flove.org/AGENTS.md">AGENTS.md</a> — both are different things from the human phrase set compared here.</p>
+</div>
+        </div>
+      </div>
+    </div>
+    <div class="support-panel" id="cmsModal" aria-hidden="true" inert>
+      <div class="support-panel-inner cms-modal-inner">
+        <div class="sp-head">
+          <span class="sp-title">Context management systems</span>
+          <button class="sp-close" type="button" id="cmsModalClose" aria-label="Close">✕</button>
+        </div>
+        <div class="cms-modal-body">
+          <p><strong>The problem.</strong> As projects grow, context gets scattered across chats, docs, prompts, and half-remembered decisions. Agents lose track, people repeat themselves, and plans drift from reality.</p>
+          <p><strong>The solution.</strong> Easy and useful complementary root instructions for agents, scalable contexts, clearer pending questions making for plans, ...</p>
+          <p><strong>How our Context management systems help.</strong> Questy reads the project docs you already have, finds gaps and conflicts, and turns them into structured Q&amp;A batches you can answer, review and reuse. Instead of repeating the same context in every chat, you get decisions in one place, with uncertainty made visible before the work starts. Questy-manager adds scalable context levels for ongoing or complex projects: light levels for quick passes, deeper levels for connected plans, better continuity across sessions and less repeated setup. The Agents.md making tool helps you pick and export clear instructions your agent can follow directly, so the rules you choose are the rules the agent actually sees.</p>
+          <a class="btn btn-primary cms-modal-link" href="https://flove.org/development/standards/data/ai/skills/questy/intro.html" target="_blank" rel="noopener">Read more</a>
+          <p class="cms-soon">More new CMS to come… stay tuned.</p>
+        </div>
+      </div>
+    </div>
+
+    

@@ -1,0 +1,49 @@
+---
+import SupportLayout from '../layouts/SupportLayout.astro';
+---
+<SupportLayout title="LowAI · Supporters">
+  <main class="inner">
+    <div class="hero">
+      <h1>Who stands behind LowAI</h1>
+      <p>Public, verifiable, and self-managed. Sign with an identity you already own — and remove yourself any time, without asking anyone.</p>
+    </div>
+
+    <section class="stats" aria-label="Supporter statistics">
+      <div class="stats-total"><span class="n" id="total">·</span><span class="l">supporters</span></div>
+      <div class="bar-row">
+        <span class="bar-label">🐙 GitHub</span>
+        <span class="bar-track"><span class="bar-fill github" id="bar-github"></span></span>
+        <span class="bar-n" id="n-github">·</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">🔑 Nostr</span>
+        <span class="bar-track"><span class="bar-fill nostr" id="bar-nostr"></span></span>
+        <span class="bar-n" id="n-nostr">·</span>
+      </div>
+    </section>
+
+    <section class="add">
+      <div class="card">
+        <h3>🐙 Sign with GitHub</h3>
+        <p>Opens a pre-filled issue. Your GitHub handle verifies you. Remove yourself later by closing that issue.</p>
+        <a class="btn" id="gh-btn" href="https://github.com/LowAiorg/web/issues/new?labels=support&amp;template=support.yml" target="_blank" rel="noopener">I support it ✊</a>
+      </div>
+      <div class="card" id="nostr-card">
+        <h3>🔑 Sign with Nostr</h3>
+        <p>Signs a note with your own key via a NIP-07 extension. Your private key never touches this page.</p>
+        <button class="btn" id="nostr-btn" type="button">Sign with Nostr ✦</button>
+        <div class="note" id="nostr-note"></div>
+      </div>
+    </section>
+
+    <section class="feed">
+      <h2>The list</h2>
+      <div id="feed"><div class="loading">Loading supporters…</div></div>
+    </section>
+  </main>
+
+  <footer>
+    Built from <code>supporters.json</code> (GitHub) + live <code>kind:1 #lowaisupport</code> notes (Nostr).
+    No server, no tracking, no cookies.
+  </footer>
+</SupportLayout>

@@ -1,0 +1,177 @@
+<!-- ============ 2 · ATENIA (tools) ============ -->
+    <section class="atenia audience-gated" id="atenia">
+      <div class="inner">
+        <p class="eyebrow section-title-hero">Tools</p>
+
+        <aside class="engine-announce" id="ihengine-announce" aria-labelledby="ihengine-announce-title">
+          <div class="engine-announce-icon" aria-hidden="true">⚙️</div>
+          <div class="engine-announce-body">
+            <span class="announce-kicker"><span class="dot" aria-hidden="true"></span>Important announcement</span>
+            <h3 id="ihengine-announce-title">ihengine</h3>
+            <p class="announce-sub">Our own inference engine, written in C++17 from the metal up.</p>
+            <p>
+              ihengine runs quantized GGUF models directly on your hardware: a float32 CPU
+              reference, a quantized AVX2/OpenMP CPU path and hand-written OpenCL kernels for
+              Intel Gen9.5. No Python in the critical path, no API keys, no cloud.
+            </p>
+            <div class="announce-stats">
+              <span><b>214/214</b> C++ tests</span>
+              <span><b>32/32</b> OpenCL operators</span>
+              <span><b>+813%</b> prefill · <b>+551%</b> decode</span>
+              <span><b>7B/8B</b> in 15 GB RAM</span>
+            </div>
+            <a class="btn btn-primary" href="ihengine.html">Explore ihengine →</a>
+          </div>
+        </aside>
+
+        <div class="atenia-intro">
+          <div class="atenia-intro-logo" aria-hidden="true">
+            <div class="hero-owl">🦉</div>
+            <h2 class="hero-title">Atenia</h2>
+          </div>
+          <div class="atenia-intro-copy">
+            <p class="hero-sub">A low machine low agent low models low learning thing</p>
+          </div>
+        </div>
+        <div class="atenia-slides-wrap">
+          <div class="slides" id="atenia-slides">
+            <div class="slides-grid">
+              <div class="slides-diagram">
+                <svg viewBox="0 0 380 330" role="img" aria-label="Atenia architecture, built up part by part">
+                  <defs>
+                    <marker id="ah" markerWidth="8" markerHeight="8" refX="5.5" refY="3" orient="auto">
+                      <path d="M0,0 L6,3 L0,6 Z" fill="#888899"/>
+                    </marker>
+                  </defs>
+                  <!-- part 3 · frame (slide 4) -->
+                  <g class="dpart" data-part="3">
+                    <rect class="dframe" x="8" y="8" width="364" height="314" rx="16"/>
+                    <text class="dcap" x="190" y="316" text-anchor="middle">100% offline · ~8 GB RAM · open formats</text>
+                  </g>
+                  <!-- part 1 · your documents (slide 2) -->
+                  <g class="dpart" data-part="1">
+                    <rect class="dnode" x="120" y="34" width="140" height="40" rx="8"/>
+                    <text class="dlabel" x="190" y="59" text-anchor="middle">Your documents</text>
+                    <path class="darrow" d="M190,74 L190,118" marker-end="url(#ah)"/>
+                    <text class="dsub" x="196" y="100">RAG · .mv2</text>
+                  </g>
+                  <!-- part 0 · local engine (slide 1) -->
+                  <g class="dpart" data-part="0">
+                    <rect class="dnode" x="115" y="120" width="150" height="58" rx="10"/>
+                    <text class="dlabel" x="190" y="145" text-anchor="middle">Local engine</text>
+                    <text class="dsub" x="190" y="163" text-anchor="middle">GGUF · quantized</text>
+                  </g>
+                  <!-- part 2 · two tools (slide 3) -->
+                  <g class="dpart" data-part="2">
+                    <path class="darrow" d="M150,178 L98,234" marker-end="url(#ah)"/>
+                    <path class="darrow" d="M230,178 L282,234" marker-end="url(#ah)"/>
+                    <rect class="dnode" x="32" y="236" width="118" height="44" rx="8"/>
+                    <text class="dlabel" x="91" y="263" text-anchor="middle">Assistant</text>
+                    <rect class="dnode" x="230" y="236" width="118" height="44" rx="8"/>
+                    <text class="dlabel" x="289" y="263" text-anchor="middle">Content</text>
+                  </g>
+                </svg>
+              </div>
+              <div class="slides-textcol">
+                <div class="slides-stage">
+                  <div class="slide is-active">
+                    <h4>One local engine</h4>
+                    <p>Open <strong>GGUF</strong> models run on your own hardware. Nothing leaves your device — no tokens, no cloud.</p>
+                  </div>
+                  <div class="slide">
+                    <h4>Your own knowledge</h4>
+                    <p data-i18n-html="atenia-rag">Keyword <strong>RAG</strong> over your PDFs and EPUBs feeds the engine, with atomic storage in the <code>.mv2</code> format.</p>
+                  </div>
+                  <div class="slide">
+                    <h4>Two tools, one core</h4>
+                    <p>From that core branch an <strong>Assistant</strong> you talk to, and <strong>Content</strong> you generate from everything it knows.</p>
+                  </div>
+                  <div class="slide">
+                    <h4>Frugal &amp; free</h4>
+                    <p>It all runs inside one frugal envelope: no key, no subscription, no lock — <strong>~8&nbsp;GB RAM</strong>, open formats you can export anytime.</p>
+                  </div>
+                </div>
+                <div class="slides-nav">
+                  <button class="slide-arrow" type="button" data-dir="-1" aria-label="Previous">‹</button>
+                  <div class="slides-dots" id="atenia-dots"></div>
+                  <button class="slide-arrow" type="button" data-dir="1" aria-label="Next">›</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid two">
+
+          <!-- ASSISTANT -->
+          <article class="card" id="assistant">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10H10l-4 3v-3H4z"/><circle cx="9" cy="10.5" r=".7" fill="currentColor" stroke="none"/><circle cx="12" cy="10.5" r=".7" fill="currentColor" stroke="none"/><circle cx="15" cy="10.5" r=".7" fill="currentColor" stroke="none"/></svg></div>
+            <h3>Assistant</h3>
+            <p class="card-tagline">Local conversational agent</p>
+            <p class="card-basic">
+              Talk to open models running on your own hardware. Persistent memory, tools and knowledge —
+              all offline, without a single byte leaving your machine.
+            </p>
+
+            <div class="more more-1">
+              <h4>How it works with your knowledge</h4>
+              <ul>
+                <li>RAG over your documents: extracts text from <strong>PDF</strong> and <strong>EPUB</strong>.</li>
+                <li>Incremental ingestion with <code>/learn</code>, <code>/fetch</code> and <code>/ingest</code>.</li>
+                <li><strong>OpenAI-compatible</strong> API server to connect your own apps.</li>
+                <li>Atomic persistence in the <code>.mv2</code> format (conversations + knowledge).</li>
+              </ul>
+            </div>
+
+            <div class="more more-2">
+              <h4>Frugal under the hood</h4>
+              <ul>
+                <li><strong>TurboQuant</strong> KV-cache compression (f16/bf16/q8_0/q4_0/turbo2-4).</li>
+                <li>Catalog of <strong>20 pre-quantized models</strong> (340&nbsp;MB – 8.4&nbsp;GB): Qwen, Gemma, Phi, Llama.</li>
+                <li>Runs on <strong>~8&nbsp;GB of RAM</strong> — no bleeding-edge GPU required.</li>
+                <li>Modest hardware, long life: the tiny-house logic applied to AI.</li>
+              </ul>
+            </div>
+
+            <button class="expand-btn" type="button" data-level="0">Show more ↓</button>
+          </article>
+
+          <!-- CONTENT -->
+          <article class="card" id="content">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h7l5 5v12H6z"/><path d="M13 3.5v5h5"/><path d="M9 13h6M9 16h4"/></svg></div>
+            <h3>Content</h3>
+            <p class="card-tagline">Content generation &amp; transformation</p>
+            <p class="card-basic">
+              Produce and transform content from <strong>your own local knowledge</strong>: drafts,
+              summaries and rewrites. Nothing sent to the cloud, no subscriptions.
+            </p>
+
+            <div class="more more-1">
+              <h4>Workflow</h4>
+              <ul>
+                <li><strong>Batch</strong> processing of documents and notes.</li>
+                <li>Reusable templates for recurring tasks.</li>
+                <li>Generates from the same sources your Assistant already ingested.</li>
+                <li>Exports to <strong>standard formats</strong> (Markdown, plain text).</li>
+              </ul>
+            </div>
+
+            <div class="more more-2">
+              <h4>Reproducible, no vendor lock</h4>
+              <ul>
+                <li data-i18n-html="index-pipeline-mv2">Pipeline wired to the same <code>.mv2</code> knowledge base.</li>
+                <li data-i18n-html="index-reproducible">Same input → same output: <strong>reproducible</strong> generation, locally.</li>
+                <li>Open models and formats: migrate and export whenever you want.</li>
+                <li>Zero dependence on OpenAI, Google or any third-party API.</li>
+              </ul>
+            </div>
+
+            <button class="expand-btn" type="button" data-level="0">Show more ↓</button>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    

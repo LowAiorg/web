@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ihengine — LowAI's own C++17 inference engine. Quantized GGUF models on CPU or OpenCL Gen9.5, with traceability and quality gates.">
+  <meta property="og:title" content="ihengine · LowAI — local inference engine">
+  <meta property="og:description" content="ihengine — LowAI's own C++17 inference engine. Quantized GGUF models on CPU or OpenCL Gen9.5, with traceability and quality gates.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lowai.org/ihengine.html">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="canonical" href="https://lowai.org/ihengine.html">
+  <title>ihengine · LowAI — local inference engine</title>
+  <script>
+    (function () {
+      try {
+        var l = localStorage.getItem('lowai-lang') ||
+                new URLSearchParams(location.search).get('lang') ||
+                ((navigator.languages && navigator.languages[0]) || navigator.language || '');
+        document.documentElement.lang = /^es\b/i.test(l) ? 'es' : 'en';
+      } catch (e) {}
+    })();
+  </script>
+<link rel="stylesheet" href="/_astro/BaseLayout.DGnV4pg0.css">
+<link rel="stylesheet" href="/_astro/ihengine.DUM4TjJK.css"></head>
+<body>
+  <header class="lo-header">
+  <div class="inner">
+    <a href="/" class="lo-logo">LowAI</a>
+    <nav class="lo-nav">
+      <a href="/#why">Intro</a>
+      <a href="/#atenia">Tools</a>
+      <a href="/ihengine.html" aria-current="page">Engine</a>
+      <a href="/#community">Community</a>
+      <a href="https://github.com/LowAiorg" target="_blank" rel="noopener">GitHub</a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="en" class="is-active" aria-pressed="true">EN</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="Toggle light/dark theme">◐</button>
+    </nav>
+  </div>
+</header>
+  
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section class="engine-hero" id="top">
+      <div class="parallax-orbs" aria-hidden="true">
+        <span class="orb orb-1" data-parallax="0.12"></span>
+        <span class="orb orb-2" data-parallax="-0.08"></span>
+        <span class="orb orb-3" data-parallax="0.16"></span>
+      </div>
+      <div class="inner">
+        <p class="eyebrow">Important announcement · Inference engine</p>
+        <div class="engine-hero-badge" aria-hidden="true" data-parallax="-0.06">⚙️</div>
+        <h1 class="engine-title">ihengine</h1>
+        <p class="engine-lead">A local inference engine built from the metal up.</p>
+        <p class="engine-sub">
+          Our own C++17 engine for running quantized GGUF models on the hardware you already own.
+          It reads the model, tokenizes the prompt, plans the run, executes it on CPU or OpenCL,
+          and writes down the evidence — without Python in the critical path.
+        </p>
+        <div class="engine-tags">
+          <span class="engine-tag green">Ubuntu 20.04+</span>
+          <span class="engine-tag">C++17</span>
+          <span class="engine-tag">GGUF v2/v3</span>
+          <span class="engine-tag">CPU f32 + quantized</span>
+          <span class="engine-tag">OpenCL Gen9.5</span>
+          <span class="engine-tag">v0.8.0</span>
+          <span class="engine-tag green">214/214 tests</span>
+        </div>
+        <div class="engine-actions">
+          <a class="btn btn-primary" href="#quickstart">Read the quick start</a>
+          <a class="btn btn-secondary" href="https://github.com/lordpietre/intelhd-ia" target="_blank" rel="noopener">View source on GitHub</a>
+          <a class="btn btn-secondary" href="index.html#atenia">Back to Tools</a>
+        </div>
+        <div class="engine-hero-stats">
+          <div class="engine-stat"><b>214/214</b><span>C++ tests passing</span></div>
+          <div class="engine-stat"><b>32/32</b><span>OpenCL operators validated</span></div>
+          <div class="engine-stat"><b>7B/8B</b><span>in 15 GB of RAM, CPU quantized</span></div>
+          <div class="engine-stat"><b>+813% / +551%</b><span>prefill / decode in the E3-6 GPU promotion</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHAT IT IS ============ -->
+    <section class="section" id="what">
+      <div class="inner">
+        <p class="eyebrow">What it is</p>
+        <h2 class="h2">Not another wrapper</h2>
+        <p class="desc">
+          ihengine is the engine under the experiments: a small, auditable C++17 runtime
+          that goes from GGUF bytes to tokens on your own machine.
+        </p>
+        <div class="grid two">
+          <article class="card">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5h16v11H4z"></path><path d="M8 7.5V4h8v3.5"></path><path d="M8 12h8M8 15h5"></path></svg></div>
+            <h3>A real engine</h3>
+            <p class="card-tagline">From GGUF bytes to tokens</p>
+            <p class="card-basic">
+              GGUF v2/v3 manifests with tensors and hashes, byte-level BPE tokenizers,
+              a frozen execution plan, KV cache, greedy decoding, validated OpenCL kernels,
+              and a CPU route that keeps quantized blocks in RAM.
+            </p>
+            <ul class="engine-list">
+              <li><strong>Tokenizers:</strong> GPT-2, Llama-3, SmolLM, Qwen2, Refact/OLMo and SPM.</li>
+              <li><strong>Quantization:</strong> Q3_K, Q4_K, Q6_K, Q8_0, Q5_0, Q5_1, Q4_0 and Q4_1.</li>
+              <li><strong>Runtime:</strong> CPU float32 reference, CPU quantized AVX2/OpenMP, OpenCL Gen9.5.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"></path><path d="M4 19h16"></path><path d="m7 15 3-4 3 2 4-6"></path></svg></div>
+            <h3>A measurable one</h3>
+            <p class="card-tagline">Traceability over optimization</p>
+            <p class="card-basic">
+              Every run can leave a manifest, argv, environment, telemetry, result and
+              artifact hashes. Benchmarks separate prefill from decode, PPL gates quality,
+              and timelines show where device time goes.
+            </p>
+            <ul class="engine-list">
+              <li><strong>Frozen plans:</strong> a validated config expanded deterministically and kept immutable.</li>
+              <li><strong>Paired campaigns:</strong> variants compared inside the same run, not across lucky sessions.</li>
+              <li><strong>Honest failures:</strong> timeouts, hangs and lost servers are archived as results.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="section alt" id="how">
+      <div class="inner">
+        <p class="eyebrow">How it works</p>
+        <h2 class="h2">From GGUF to tokens</h2>
+        <p class="desc">
+          Five stages, each with an explicit contract and a testable output.
+        </p>
+        <div class="pipeline">
+          <div class="pipeline-step">
+            <span class="n">01</span>
+            <h3>Read the GGUF</h3>
+            <p>v2/v3 metadata, tensors, alignment, shards and SHA-256. No guesses about the architecture.</p>
+          </div>
+          <div class="pipeline-step">
+            <span class="n">02</span>
+            <h3>Tokenize</h3>
+            <p>Byte-level BPE read from the GGUF: GPT-2, Llama-3, SmolLM, Qwen2, Refact/OLMo and SPM.</p>
+          </div>
+          <div class="pipeline-step">
+            <span class="n">03</span>
+            <h3>Freeze the plan</h3>
+            <p>Context, batch/ubatch, KV capacity, real quantization types and a memory projection.</p>
+          </div>
+          <div class="pipeline-step">
+            <span class="n">04</span>
+            <h3>Execute</h3>
+            <p>CPU float32 reference, CPU quantized AVX2/OpenMP, or OpenCL Gen9.5 kernels.</p>
+          </div>
+          <div class="pipeline-step">
+            <span class="n">05</span>
+            <h3>Write evidence</h3>
+            <p>Tokens, timings, PPL, kernel timeline, JSON artifacts and hashes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BACKENDS ============ -->
+    <section class="section" id="backends">
+      <div class="inner">
+        <p class="eyebrow">Backends</p>
+        <h2 class="h2">CPU first, GPU where it pays</h2>
+        <p class="desc">
+          The engine picks one backend per run and tells you which one actually ran.
+        </p>
+        <div class="grid two">
+          <article class="card">
+            <h3>CPU float32</h3>
+            <p class="card-tagline">The correctness floor</p>
+            <p class="card-basic">
+              De-quantizes to float32 and runs parallel matmuls with OpenMP. Slower and
+              memory-hungry, but it is the reference the other routes are checked against.
+            </p>
+          </article>
+          <article class="card">
+            <h3>CPU quantized</h3>
+            <p class="card-tagline">How 7B/8B fit in 15 GB</p>
+            <p class="card-basic">
+              Keeps Q3_K, Q4_K, Q6_K, Q8_0, Q5_0, Q5_1, Q4_0 and Q4_1 blocks in RAM,
+              with AVX2+FMA kernels and OpenMP. This is the practical path on a laptop
+              without a large dedicated GPU.
+            </p>
+          </article>
+          <article class="card">
+            <h3>OpenCL Gen9.5</h3>
+            <p class="card-tagline">Hand-written kernels</p>
+            <p class="card-basic">
+              Tiled and batched matvec, fused RMSNorm and attention, QKV/SwiGLU fusion,
+              and half-storage opt-in when FP16 is not advertised. The full graph runs
+              on the iGPU without depending on external kernels.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Mixture of Experts</h3>
+            <p class="card-tagline">Large models, active subsets</p>
+            <p class="card-basic">
+              Expert routing with a fallback that works without subgroups.
+              Granite-3.1-3B-A800M and Qwen3-30B-A3B run; OLMoE is measured but does
+              not fit a 4 GB GPU.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BENCHMARKS ============ -->
+    <section class="section alt" id="benchmarks">
+      <div class="inner">
+        <p class="eyebrow">Benchmarks</p>
+        <h2 class="h2">Numbers, with the host attached</h2>
+        <p class="desc">
+          Current lab host: Intel Xeon E5-2650 v4 (12C/24T, 15 GB) + NVIDIA Quadro K2200
+          (4 GB), Ubuntu 24.04. Results are not portable promises; they are measurements
+          with a declared environment.
+        </p>
+        <div class="data-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Model</th><th>Route</th><th>Prefill tok/s</th><th>Decode tok/s</th><th>Memory</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>SmolLM2-135M Q8_0</strong></td><td>OpenCL K2200</td><td>207.77</td><td>23.34</td><td>~0.48 GB</td></tr>
+              <tr><td><strong>Granite-3.1-3B-A800M</strong></td><td>OpenCL K2200</td><td>14.07</td><td>7.58</td><td>2.42 GB</td></tr>
+              <tr><td><strong>Qwen2.5-3B Q4_K</strong></td><td>CPU quantized</td><td>12.98</td><td>8.09</td><td>2.07 GB</td></tr>
+              <tr><td><strong>Qwen2.5-7B Q4_K</strong></td><td>CPU quantized</td><td>5.84</td><td>3.89</td><td>4.82 GB</td></tr>
+              <tr><td><strong>Llama-3.1-8B Q4_K</strong></td><td>CPU quantized</td><td>5.72</td><td>3.61</td><td>5.09 GB</td></tr>
+              <tr><td><strong>Qwen2.5-7B Q3_K</strong></td><td>OpenCL K2200</td><td>2.92</td><td>1.43</td><td>3.80 GB</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="data-note">
+          pp128/tg128 baseline, context 256. Decode saturates around 12 threads; prefill keeps
+          scaling to 24. Against llama.cpp on this machine, ihengine sits at 0.48–0.52× decode
+          and ~0.10–0.15× prefill. The engine is an auditable alternative, not a universal
+          speed record.
+        </p>
+
+        <article class="card engine-highlight" style="margin-top:1.5rem">
+          <h3>The one full GPU promotion</h3>
+          <p class="card-tagline">E3-6 · SmolLM2-135M · 10 paired blocks</p>
+          <p class="card-basic" data-i18n-html="engine-promo">
+            Scalar float32 CPU reference vs OpenCL, 40/40 valid, verdict
+            <strong>confirmed_improvement</strong>: prefill 12.865 → 117.014 tok/s
+            (<strong>+813.3%</strong>), decode 3.509 → 22.847 tok/s (<strong>+550.6%</strong>),
+            PPL pass and RSS <strong>−70.1%</strong>. That is the GPU path proving itself on a
+            small model without external kernels — not a claim about 7B/8B.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ QUALITY ============ -->
+    <section class="section" id="quality">
+      <div class="inner">
+        <p class="eyebrow">Quality gates</p>
+        <h2 class="h2">A fast wrong answer is still wrong</h2>
+        <p class="desc">
+          Each route has to pass its own quality gate. The gate is not optional, and a
+          passing run does not promote a backend by itself.
+        </p>
+        <div class="data-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Model</th><th>Gate</th><th>Result</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Qwen2.5-7B Q4_K</strong></td><td>PPL vs llama.cpp</td><td>5.54337 vs 5.5620 (−0.335%)</td></tr>
+              <tr><td><strong>Llama-3.1-8B Q4_K</strong></td><td>PPL + top-1</td><td>4.97192 vs 5.0855 (−2.23%); 12/12</td></tr>
+              <tr><td><strong>Granite-3.1-3B-A800M</strong></td><td>PPL</td><td>5.22636 (historical baseline)</td></tr>
+              <tr><td><strong>Qwen2.5-7B Q3_K</strong></td><td>PPL</td><td>13.9479 vs 13.9730 (−0.18%)</td></tr>
+              <tr><td><strong>Dense 3B</strong></td><td>Tokenizer + kernels + greedy</td><td>10/10 · 38/38 · 8/8</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="data-note">
+          PPL is measured on the same corpus and context as the comparison. The 135M model
+          reproduced the same PPL three times.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ QUICK START ============ -->
+    <section class="section alt" id="quickstart">
+      <div class="inner">
+        <p class="eyebrow">Quick start</p>
+        <h2 class="h2">Install, point at a GGUF, run</h2>
+        <p class="desc">
+          The package is built for Ubuntu 20.04+ and does not include models. Bring your own .gguf.
+        </p>
+        <pre class="codeblock"><span class="comment"># 1 · install the package</span>
+<span class="cmd">sudo apt install</span> ./dist/ihengine_0.8.0-1_amd64.deb
+<span class="cmd">ihengine version</span>
+<span class="cmd">ihengine gpu</span>
+
+<span class="comment"># 2 · CPU quantized (recommended for 7B/8B in 15 GB)</span>
+<span class="cmd">ihengine run</span> --model /path/model.gguf --prompt "Hello" \
+  --backend cpu --cpu-quantized --context 128 --max-new-tokens 8
+
+<span class="comment"># 3 · OpenCL on a GPU that does not advertise FP16</span>
+<span class="cmd">IH_OPENCL_HALF_STORAGE=1 ihengine run</span> --model /path/model.gguf \
+  --prompt "Hello" --backend opencl_gen9 --context 128 --max-new-tokens 8</pre>
+        <div class="quick-notes">
+          <div class="quick-note"><b>No model bundled</b><span>The .deb ships the engine, not the weights. Pass a GGUF with <code>--model</code>.</span></div>
+          <div class="quick-note"><b>One backend per run</b><span>The run records the backend that actually executed; a silent CPU fallback is rejected.</span></div>
+          <div class="quick-note"><b>Quantized CPU is the default for big models</b><span>Use <code>--cpu-quantized</code> to keep 7B/8B blocks in RAM instead of de-quantizing to float32.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ REALITY CHECK ============ -->
+    <section class="section" id="reality">
+      <div class="inner">
+        <p class="eyebrow">Reality check</p>
+        <h2 class="h2">What works, and what doesn't</h2>
+        <p class="desc">
+          The lab keeps the failures next to the wins. A route that runs is not the same
+          as a route that pays.
+        </p>
+        <div class="data-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Route</th><th>State</th><th>Why</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>llama.cpp CPU</strong></td><td class="ok">✅ Reference decode</td><td>Best tg on 7B/8B; 4 threads is the sweet spot.</td></tr>
+              <tr><td><strong>OpenCL NEO (llama.cpp)</strong></td><td class="warn">⚠️ Runs, doesn't pay</td><td>TG −75…−78% vs CPU and +117% memory.</td></tr>
+              <tr><td><strong>ihengine OpenCL</strong></td><td class="ok">✅ Small models</td><td>E3-6: pp +813%, tg +551% vs the scalar CPU reference.</td></tr>
+              <tr><td><strong>OpenVINO GPU</strong></td><td class="warn">⚠️ Prefill only</td><td>+32…+104% pp, −21…−73% tg.</td></tr>
+              <tr><td><strong>Vulkan</strong></td><td class="bad">❌ Discarded</td><td>Worse than CPU in decode and OpenVINO in prefill.</td></tr>
+              <tr><td><strong>Speculative decoding</strong></td><td class="bad">❌ Sustained</td><td>Smoke +45%, sustained −17%.</td></tr>
+              <tr><td><strong>N-grams (literal)</strong></td><td class="ok">✅ Confirmed</td><td>+86% decode, identical output.</td></tr>
+              <tr><td><strong>HET scheduler</strong></td><td class="warn">🧪 Contracts + planner</td><td>Hybrid decode negative (12.24 vs 13.54 tok/s); opt-in.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 style="margin:1.75rem 0 .5rem">Known limits</h3>
+        <ul class="engine-list">
+          <li><strong>4 GB VRAM on the K2200:</strong> 7B/8B Q4 do not fit; use the CPU quantized path.</li>
+          <li><strong>Q3_K on the GPU:</strong> it fits, but it is slower than CPU Q4 in the tested model.</li>
+          <li><strong>Layer offload:</strong> not implemented; layer-by-layer offload would not beat CPU for 7B/8B here.</li>
+          <li><strong>New architectures:</strong> Gemma 4, Qwen3.5 and others are not integrated yet.</li>
+          <li><strong>Project license:</strong> pending.</li>
+          <li><strong>CPU decode:</strong> below llama.cpp (~0.5× on 7B/8B at 12 threads). The portable-performance SDD targets the full Q4_K × Q8_K AVX2 dot.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ METHOD ============ -->
+    <section class="section alt" id="method">
+      <div class="inner">
+        <p class="eyebrow">Method</p>
+        <h2 class="h2">Traceability over optimization</h2>
+        <p class="desc">
+          A tok/s without a paired campaign, a quality gate and declared conditions is not
+          a result. It is an anecdote.
+        </p>
+        <div class="grid two">
+          <article class="card">
+            <h3>Frozen plans</h3>
+            <p class="card-basic">Each campaign has a validated YAML, expanded deterministically and saved as an immutable plan.</p>
+          </article>
+          <article class="card">
+            <h3>Preflight that blocks</h3>
+            <p class="card-basic">No real GPU, device mismatch, altered hashes, missing sensors or an isolated runtime: the campaign does not start.</p>
+          </article>
+          <article class="card">
+            <h3>Paired ratios</h3>
+            <p class="card-basic">Variants are compared inside the same run. Fewer than 5 pairs do not conclude; confirmation needs 10+.</p>
+          </article>
+          <article class="card">
+            <h3>Failures preserved</h3>
+            <p class="card-basic">Timeouts, hangs and lost servers are archived as results, not erased or silently retried.</p>
+          </article>
+        </div>
+        <div class="engine-quote">
+          “La trazabilidad manda sobre la optimización.”
+          <span>Traceability rules over optimization — the rule the whole lab is built on.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="section" id="cta">
+      <div class="inner">
+        <div class="engine-cta">
+          <h2>Run it on your own machine</h2>
+          <p>
+            ihengine is part of the LowAI lab. Read the source, build the package,
+            bring a GGUF, and keep the evidence.
+          </p>
+          <div class="engine-actions">
+            <a class="btn btn-primary" href="https://github.com/lordpietre/intelhd-ia" target="_blank" rel="noopener">View source on GitHub</a>
+            <a class="btn btn-secondary" href="index.html#atenia">Back to Tools</a>
+            <a class="btn btn-secondary" href="index.html">Back to LowAI</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+<footer class="footer">
+    <div class="inner">
+      <div class="fgrid">
+        <div class="brand">
+          <span class="brand-name">LowAI</span>
+          <p>Initiative to bring AI to everyone. Local, free and frugal by default.</p>
+        </div>
+        <div class="flinks">
+          <h4>LowAI</h4>
+          <a href="index.html">Home</a>
+          <a href="index.html#atenia">Tools</a>
+          <a href="index.html#community">Community</a>
+        </div>
+        <div class="flinks">
+          <h4>ihengine</h4>
+          <a href="#what">What it is</a>
+          <a href="#benchmarks">Benchmarks</a>
+          <a href="#quickstart">Quick start</a>
+          <a href="https://github.com/lordpietre/intelhd-ia" target="_blank" rel="noopener">Source</a>
+        </div>
+      </div>
+      <div class="copy">
+        <p>ihengine is experimental. Numbers come from the declared lab host, not a production SLA.</p>
+        <p class="small">Built in the open by the LowAI community. No tracking, no cookies.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_0_lang.C-UJG-GS.js"></script>
+</body>
+</html>

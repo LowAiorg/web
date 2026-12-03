@@ -1,0 +1,111 @@
+    main { padding-top: 60px; }
+
+    .engine-hero {
+      position: relative; overflow: hidden; text-align: center; padding: 5.5rem 0 4.5rem;
+      background:
+        radial-gradient(55% 55% at 50% 0%, #00e6761f, transparent 70%),
+        radial-gradient(45% 45% at 82% 25%, #6c5ce71a, transparent 70%);
+    }
+    .engine-hero .eyebrow { color: var(--green); }
+    .engine-hero-badge {
+      width: 82px; height: 82px; margin: 0 auto 1.1rem; border-radius: 24px;
+      display: grid; place-items: center; font-size: 2.6rem;
+      background: linear-gradient(135deg, var(--green), var(--cyan)); color: #06120a;
+      box-shadow: 0 20px 55px -18px var(--green);
+    }
+    .engine-title {
+      font-size: clamp(3rem, 9vw, 6rem); font-weight: 800; letter-spacing: -.04em; line-height: .95;
+      margin-bottom: .5rem;
+      background: linear-gradient(135deg, var(--text), var(--green) 55%, var(--cyan));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .engine-lead {
+      font-size: clamp(1.25rem, 3vw, 1.85rem); font-weight: 700; letter-spacing: -.015em;
+      max-width: 24ch; margin: 0 auto .75rem;
+    }
+    .engine-sub { color: var(--text-muted); max-width: 72ch; margin: 0 auto; font-size: 1.05rem; }
+    .engine-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem; margin: 1.4rem 0 0; }
+    .engine-tag {
+      font-size: .76rem; font-weight: 600; color: var(--text-muted);
+      border: 1px solid var(--border); border-radius: 100px; padding: .28rem .7rem;
+      background: var(--surface);
+    }
+    .engine-tag.green { color: var(--green); border-color: rgba(0, 230, 118, .35); background: #00e6760d; }
+    .engine-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; margin-top: 1.6rem; }
+    .engine-hero-stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: .85rem; max-width: 900px; margin: 2.6rem auto 0;
+    }
+    .engine-stat {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 1rem .9rem; text-align: center;
+    }
+    .engine-stat b {
+      display: block; font-size: 1.5rem; font-weight: 800; line-height: 1.1;
+      color: var(--green); font-family: "JetBrains Mono", monospace;
+    }
+    .engine-stat span { display: block; color: var(--text-muted); font-size: .78rem; margin-top: .35rem; }
+    .engine-highlight {
+      border-color: rgba(0, 230, 118, .4) !important;
+      background: radial-gradient(120% 120% at 0% 0%, #00e67614, transparent 60%), var(--surface) !important;
+    }
+    .engine-highlight .card-tagline { color: var(--green); }
+    .pipeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: .8rem; margin-top: 1.5rem; }
+    .pipeline-step {
+      position: relative; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.05rem .95rem;
+    }
+    .pipeline-step .n {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 26px; height: 26px; border-radius: 50%; margin-bottom: .55rem;
+      background: linear-gradient(135deg, var(--accent), var(--green)); color: #fff;
+      font-size: .76rem; font-weight: 800; font-family: "JetBrains Mono", monospace;
+    }
+    .pipeline-step h3 { font-size: 1rem; margin-bottom: .3rem; }
+    .pipeline-step p { color: var(--text-muted); font-size: .85rem; line-height: 1.55; }
+    .data-wrap { overflow-x: auto; margin-top: 1.25rem; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: .88rem; min-width: 620px; }
+    .data-table th, .data-table td { border: 1px solid var(--border); padding: .6rem .7rem; text-align: left; vertical-align: top; }
+    .data-table th { background: var(--surface-2); color: var(--text); font-weight: 700; }
+    .data-table td { color: var(--text-muted); }
+    .data-table td strong { color: var(--text); }
+    .data-table .ok { color: var(--green); }
+    .data-table .warn { color: var(--amber); }
+    .data-table .bad { color: #ff6b81; }
+    .data-note { color: var(--text-muted); font-size: .8rem; line-height: 1.6; margin-top: .7rem; font-style: italic; }
+    .codeblock {
+      background: #07070c; border: 1px solid var(--border); border-radius: 12px;
+      padding: 1.1rem 1.2rem; margin-top: 1.25rem; overflow-x: auto;
+      font-family: "JetBrains Mono", monospace; font-size: .82rem; line-height: 1.7;
+      color: var(--text);
+    }
+    .codeblock .comment { color: var(--text-muted); }
+    .codeblock .cmd { color: var(--green); }
+    .quick-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .8rem; margin-top: 1rem; }
+    .quick-note { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: .85rem 1rem; }
+    .quick-note b { display: block; font-size: .86rem; color: var(--text); margin-bottom: .2rem; }
+    .quick-note span { font-size: .82rem; color: var(--text-muted); line-height: 1.5; }
+    .engine-quote {
+      border-left: 3px solid var(--green); background: var(--surface-2);
+      border-radius: 0 10px 10px 0; padding: 1.1rem 1.2rem; margin: 1.5rem 0 0;
+      color: var(--text); font-weight: 600; line-height: 1.6;
+    }
+    .engine-quote span { display: block; color: var(--text-muted); font-weight: 400; font-size: .85rem; margin-top: .35rem; }
+    .engine-list { list-style: none; margin: .75rem 0 0; }
+    .engine-list li { position: relative; padding-left: 1.25rem; margin-bottom: .5rem; color: var(--text-muted); font-size: .92rem; line-height: 1.55; }
+    .engine-list li::before { content: "›"; position: absolute; left: 0; color: var(--green); font-weight: 700; }
+    .engine-list strong { color: var(--text); }
+    .engine-cta {
+      text-align: center; background:
+        radial-gradient(100% 140% at 50% 0%, #00e67616, transparent 65%),
+        var(--surface);
+      border: 1px solid rgba(0, 230, 118, .35); border-radius: 16px; padding: 2.6rem 1.5rem;
+    }
+    .engine-cta h2 { font-size: clamp(1.6rem, 4vw, 2.4rem); margin-bottom: .5rem; }
+    .engine-cta p { color: var(--text-muted); max-width: 62ch; margin: 0 auto 1.3rem; }
+    .engine-cta .engine-actions { margin-top: 0; }
+    @media (max-width: 680px) {
+      .lo-header .inner { height: auto; padding: .6rem 1.5rem; flex-direction: column; gap: .5rem; }
+      .lo-nav { gap: .9rem; justify-content: center; }
+      main { padding-top: 108px; }
+    }

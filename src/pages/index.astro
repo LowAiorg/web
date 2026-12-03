@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import WelcomeArticle from '../components/WelcomeArticle.astro';
+import Tools from '../components/Tools.astro';
+import ContextSystems from '../components/ContextSystems.astro';
+import Modals from '../components/Modals.astro';
+import RelatedProjects from '../components/RelatedProjects.astro';
+import Community from '../components/Community.astro';
+---
+<BaseLayout
+  title="LowAI · Atenia — local, free and frugal AI"
+  description="LowAI - a community for local, free and frugal AI. Atenia: our first prototype, a 100% local LLM agent born from the philosophies of low cost, low consumption, tiny house and simple living."
+  active="intro"
+>
+  <main>
+    <Hero />
+    <WelcomeArticle />
+    <Tools />
+    <ContextSystems />
+    <Modals />
+    <RelatedProjects />
+    <Community />
+  </main>
+</BaseLayout>
