@@ -35,8 +35,17 @@
       background:linear-gradient(180deg,var(--panel),var(--bg));
       border-right:1px solid var(--line);
       color:var(--mut);
-      padding:18px 0 40px;
+      padding:0 0 40px;
     }
+    .sidebar .search{ margin:64px 16px 18px; }
+    .sidebar .search input{
+      width:100%; box-sizing:border-box; padding:11px 13px;
+      border:1px solid var(--line); border-radius:9px;
+      background:var(--panel-2); color:var(--ink);
+      font:500 .9rem/1.3 var(--sans);
+    }
+    .sidebar .search input:focus{ outline:2px solid var(--sig); outline-offset:2px; border-color:transparent; }
+    .sidebar-toggle{ display:none !important; }
     .sidebar > .app-name{ display:none; }
     .sidebar .app-name{ font-family:var(--sans); font-weight:800; letter-spacing:-.01em; padding:0 22px 10px; }
     .sidebar .app-name a{ color:var(--ink); }
@@ -89,7 +98,7 @@
     .topbar{
       display:flex !important;
       position:fixed; top:0; left:0; right:0; height:var(--topbar-h); z-index:50;
-      display:flex; align-items:center; gap:1.1rem; padding:0 clamp(16px,4vw,28px);
+      display:flex; align-items:center; gap:1.1rem; padding:0 64px 0 clamp(16px,4vw,28px);
       background:rgba(10,10,15,.86); backdrop-filter:saturate(1.4) blur(12px);
       border-bottom:1px solid var(--line);
     }
@@ -98,7 +107,22 @@
     .topbar .brand{ display:inline-flex; align-items:center; gap:.5rem; color:var(--ink); font-size:1rem; font-weight:800; letter-spacing:-.02em; margin-right:auto; }
     .topbar .brand img{ width:20px; height:20px; border-radius:5px; display:block; }
     .topbar .brand span{ color:var(--acc); font-weight:700; }
-    @media (max-width:640px){ .topbar{ gap:.8rem; } .topbar a{ font-size:.8rem; } }
+    @media (max-width:640px){ .topbar{ gap:.8rem; padding-right:56px; } .topbar a{ font-size:.8rem; } }
+
+    /* one list button: collapse at the top of the sidebar, expand on the
+       topbar's bottom-right border once the page is full width. */
+    .side-toggle{
+      position:fixed; z-index:60; width:38px; height:38px;
+      display:flex; align-items:center; justify-content:center;
+      border:1px solid var(--line); border-radius:10px;
+      background:var(--panel); color:var(--ink);
+      font:700 1rem/1 var(--sans); cursor:pointer;
+      box-shadow:0 6px 18px rgba(0,0,0,.28);
+      transition:left .25s ease, right .25s ease, top .25s ease, transform .25s ease, border-color .15s, color .15s;
+    }
+    .side-toggle:hover{ border-color:var(--sig); color:var(--sig); }
+    body:not(.close) .side-toggle{ left:18px; right:auto; top:calc(var(--topbar-h) + 16px); transform:none; }
+    body.close .side-toggle{ left:auto; right:16px; top:var(--topbar-h); transform:translateY(-50%); }
   </style>
 </head>
 <body>
@@ -109,6 +133,8 @@
   <a href="/blog/">Blog</a>
   <a href="https://github.com/LowAiorg" target="_blank" rel="noopener">GitHub</a>
 </nav>
+
+<button class="side-toggle" id="sideToggle" type="button" aria-label="Collapse sidebar" title="Collapse sidebar">☰</button>
 
 <div id="app">Loading the lowAI docs…</div>
 
@@ -170,5 +196,22 @@
 <script src="vendor/docsify.min.js"></script>
 <script src="vendor/search.min.js"></script>
 <script src="vendor/docsify-copy-code.min.js"></script>
+<script>
+(function(){
+  var b = document.getElementById('sideToggle');
+  if (!b) return;
+  function sync(){
+    var closed = document.body.classList.contains('close');
+    b.textContent = '☰';
+    b.setAttribute('aria-label', closed ? 'Expand sidebar' : 'Collapse sidebar');
+    b.title = closed ? 'Expand sidebar' : 'Collapse sidebar';
+  }
+  b.addEventListener('click', function(){
+    document.body.classList.toggle('close');
+    sync();
+  });
+  sync();
+})();
+</script>
 </body>
 </html>
